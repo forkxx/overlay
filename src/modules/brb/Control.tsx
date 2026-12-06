@@ -54,6 +54,26 @@ export function BrbControl({ state, update, now }: ControlProps<BrbState>) {
         checked={state.fullscreen}
         onChange={(fullscreen) => update({ fullscreen })}
       />
+      <Field label="Nome do canal (aparece em cima)">
+        <input className="input" placeholder="ex.: MAXPLAYS" value={state.brand} onChange={(e) => update({ brand: e.target.value })} />
+      </Field>
+      <Field label="Logo (link de uma imagem PNG ou SVG, opcional)">
+        <input className="input" placeholder="https://…/logo.png" value={state.logoUrl} onChange={(e) => update({ logoUrl: e.target.value.trim() })} />
+      </Field>
+      <Field label="Redes no rodapé (uma por linha, só na tela cheia)">
+        <textarea
+          className="input"
+          rows={3}
+          placeholder={'Instagram @maxplays\nTikTok @maxplays\ndiscord.gg/max'}
+          value={state.socials}
+          onChange={(e) => update({ socials: e.target.value })}
+        />
+      </Field>
+      <Toggle
+        label="Mostrar a música do Tocando agora (se estiver ligado)"
+        checked={state.showMusic}
+        onChange={(showMusic) => update({ showMusic })}
+      />
       <Field label="Cor de destaque">
         <input type="color" className="color" value={state.accent} onChange={(e) => update({ accent: e.target.value })} />
       </Field>

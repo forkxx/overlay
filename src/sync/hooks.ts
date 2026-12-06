@@ -6,6 +6,11 @@ import { getStore } from './store'
 function mergeDefaults<T extends object>(defaults: T, remote: Partial<T> | null): T {
   if (!remote) return defaults
   const out: Record<string, unknown> = { ...(defaults as Record<string, unknown>) }
+  // O Firebase não guarda listas vazias: se a sala já existe e a lista sumiu, ela está vazia
+  // (e não deve voltar para a lista de exemplo).
+  for (const [k, d] of Object.entries(defaults as Record<string, unknown>)) {
+    if (Array.isArray(d) && !(k in remote)) out[k] = []
+  }
   for (const [k, v] of Object.entries(remote)) {
     const d = (defaults as Record<string, unknown>)[k]
     out[k] =

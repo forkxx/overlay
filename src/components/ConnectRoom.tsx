@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { isValidRoomId } from '../sync/room'
+import { Icon } from './Icon'
 
 /** Tela mostrada quando o app instalado abre sem saber qual é a sala. */
 export function ConnectRoom({ onConnect, onNew }: { onConnect: (room: string) => void; onNew: () => void }) {
@@ -9,9 +10,9 @@ export function ConnectRoom({ onConnect, onNew }: { onConnect: (room: string) =>
 
   return (
     <section className="card stack">
-      <h2>🔑 Conectar à sua sala</h2>
+      <h2 className="title-icon"><Icon name="key" /> Conectar à sua sala</h2>
       <p className="muted">
-        No PC, abra o painel, vá na aba <b>🔗 Links</b> e copie o link de <b>Controlar pelo celular</b>{' '}
+        No PC, abra o painel, vá na aba <b>Links</b> e copie o link de <b>Controlar pelo celular</b>{' '}
         (ou o código da sala). Cole aqui:
       </p>
       <input

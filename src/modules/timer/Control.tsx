@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import type { ControlProps } from '../types'
-import { POSITIONS, formatDuration, type Position } from '../types'
-import { timerDisplayMs, timerElapsed, type TimerState } from './index'
+import { formatDuration } from '../types'
+import { timerDisplayMs, timerPause, timerPlay, type TimerState } from './index'
+import { PositionPicker } from '../../components/PositionPicker'
+import { Num } from '../../components/Num'
+import { resolvePos } from '../placement'
 import { Field, Toggle } from '../../components/ui'
 import { useTick } from '../../sync/hooks'
 
@@ -9,9 +12,8 @@ export function TimerControl({ state, update, now }: ControlProps<TimerState>) {
   useTick(250, state.running)
   const [minutes, setMinutes] = useState(String(Math.round(state.durationMs / 60_000)))
 
-  const play = () => update((s) => ({ ...s, running: true, startedAt: now() }))
-  const pause = () =>
-    update((s) => ({ ...s, running: false, startedAt: null, elapsedMs: timerElapsed(s, now()) }))
+  const play = () => update((s) => timerPlay(s, now()))
+  const pause = () => update((s) => timerPause(s, now()))
   const reset = () => update((s) => ({ ...s, running: false, startedAt: null, elapsedMs: 0 }))
   const addTime = (ms: number) =>
     update((s) =>
@@ -24,7 +26,7 @@ export function TimerControl({ state, update, now }: ControlProps<TimerState>) {
 
   return (
     <div className="stack">
-      <div className="timer-display">{formatDuration(timerDisplayMs(state, now()))}</div>
+      <div className="timer-display"><Num value={formatDuration(timerDisplayMs(state, now()))} /></div>
 
       <div className="row">
         {state.running ? (
@@ -84,17 +86,11 @@ export function TimerControl({ state, update, now }: ControlProps<TimerState>) {
           <input className="input" value={state.endText} onChange={(e) => update({ endText: e.target.value })} />
         </Field>
       )}
-      <Field label="Posição">
-        <select
-          className="input"
-          value={state.position}
-          onChange={(e) => update({ position: e.target.value as Position })}
-        >
-          {POSITIONS.map((p) => (
-            <option key={p.value} value={p.value}>{p.label}</option>
-          ))}
-        </select>
-      </Field>
+      <PositionPicker
+        moduleId="timer"
+        value={resolvePos(state.pos, state.position)}
+        onChange={(pos) => update({ pos })}
+      />
     </div>
   )
 }
