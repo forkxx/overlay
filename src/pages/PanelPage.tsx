@@ -1,3 +1,4 @@
+import { Brand } from '../components/Brand'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MODULES } from '../modules/registry'
@@ -49,7 +50,7 @@ export function PanelPage() {
   if (!room) {
     return (
       <div className="panel">
-        <header className="panel-header"><h1>🎮 Overlays da Live</h1></header>
+        <header className="panel-header"><Brand /></header>
         <ConnectRoom
           onConnect={(r) => navigate(`/?sala=${r}`, { replace: true })}
           onNew={() => navigate(`/?sala=${generateRoomId()}`, { replace: true })}
@@ -64,7 +65,7 @@ export function PanelPage() {
   return (
     <div className="panel">
       <header className="panel-header">
-        <h1>🎮 Overlays da Live</h1>
+        <Brand />
         <span className={`badge ${mode === 'firebase' ? 'ok' : 'warn'}`}>
           {mode === 'firebase' ? '● Online' : '● Modo local'}
         </span>

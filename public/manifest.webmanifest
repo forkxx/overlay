@@ -1,6 +1,6 @@
 {
-  "name": "Overlays da Live",
-  "short_name": "Overlays",
+  "name": "HUD · Overlays da Live",
+  "short_name": "HUD",
   "description": "Painel para controlar os overlays da live",
   "id": "./",
   "start_url": "./",
