@@ -94,3 +94,12 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .qb-num { font-size: 1.7rem; display: block; }
 .qpair { display: grid; grid-template-rows: 1fr auto; gap: 6px; }
 .qb-panic { width: 100%; margin-top: 6px; min-height: 64px; }
+
+/* ===== Aba Links: fonte única em destaque ===== */
+.card-highlight { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.steps { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.more-links summary { cursor: pointer; font-size: 1.05rem; font-weight: 600; list-style: none; }
+.more-links summary::-webkit-details-marker { display: none; }
+.more-links summary::after { content: '▾'; margin-left: auto; color: var(--muted); }
+.more-links[open] summary { margin-bottom: 12px; }
+.more-links[open] summary::after { content: '▴'; }
