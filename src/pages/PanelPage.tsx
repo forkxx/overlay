@@ -128,6 +128,20 @@ export function PanelPage() {
 
         {tab === OBS_TAB && (
           <>
+            <section className="card card-highlight">
+              <h2 className="title-icon"><Icon name="video" /> Uma fonte só no OBS (recomendado)</h2>
+              <p className="muted">
+                Este link mostra <b>todos os overlays juntos</b>. Adicione só ele no OBS e ligue/desligue cada
+                overlay aqui no painel (PC ou celular). Overlay oculto não aparece na live.
+              </p>
+              <CopyField value={overlayUrl(room, 'tudo')} />
+              <ol className="steps">
+                <li>No OBS: <b>Fontes → + → Navegador</b>.</li>
+                <li>Cole o link, largura <b>1920</b> e altura <b>1080</b>.</li>
+                <li>Deixe essa fonte <b>por cima</b> das outras (câmera, jogo).</li>
+              </ol>
+            </section>
+
             <section className="card">
               <h2 className="title-icon"><Icon name="phone" /> Controlar pelo celular</h2>
               <p className="muted">Escaneie com a câmera do celular ou abra este link:</p>
@@ -136,16 +150,17 @@ export function PanelPage() {
             </section>
 
             <section className="card">
-              <h2 className="title-icon"><Icon name="video" /> Links para o OBS</h2>
-              <p className="muted">
-                No OBS: <b>Fontes → + → Navegador</b>, cole o link, largura <b>1920</b> e altura <b>1080</b>.
-              </p>
-              <div className="stack">
-                {MODULES.map((m) => (
-                  <CopyField key={m.id} label={m.name} value={overlayUrl(room, m.id)} />
-                ))}
-                <CopyField label="Todos juntos (uma fonte só)" value={overlayUrl(room, 'tudo')} />
-              </div>
+              <details className="more-links">
+                <summary className="title-icon"><Icon name="link" /> Links separados (opcional)</summary>
+                <p className="muted">
+                  Só se quiser um overlay em uma cena específica ou em outra ordem de camadas no OBS.
+                </p>
+                <div className="stack">
+                  {MODULES.map((m) => (
+                    <CopyField key={m.id} label={m.name} value={overlayUrl(room, m.id)} />
+                  ))}
+                </div>
+              </details>
             </section>
 
             <section className="card">

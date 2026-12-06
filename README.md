@@ -22,7 +22,7 @@ Site que gera e controla overlays para a live (OBS → Browser Source), com pain
 | Sorteio | Roleta que gira e para num nome da lista |
 | Encerramento | Tela final com destaques da live e a data da próxima |
 | Transição | Faixa com seu nome/logo que varre a tela ao trocar de cena |
-| Todos juntos | Uma única fonte no OBS com todos os overlays |
+| **Todos juntos** | **Uma única fonte no OBS com todos os overlays** (recomendado) |
 
 ## Como funciona
 
@@ -57,9 +57,18 @@ Sem Firebase configurado o site roda em **modo local**: o painel só controla ov
 
 ## Usar na live
 
-1. Abra o painel no PC → aba **Links**.
-2. No OBS: **Fontes → + → Navegador**, cole o link do overlay, largura **1920**, altura **1080**.
+O jeito mais simples é usar **uma fonte só** no OBS com todos os overlays juntos e ligar/desligar cada um pelo painel:
+
+1. Abra o painel no PC → aba **Links** → copie o link do quadro **Uma fonte só no OBS**
+   (`.../#/overlay/tudo?sala=<código>`).
+2. No OBS: **Fontes → + → Navegador**, cole o link, largura **1920**, altura **1080**.
+   Deixe essa fonte por cima das outras (câmera, jogo). Se usar várias cenas, adicione a mesma fonte em todas
+   (no OBS: **Adicionar → Fonte existente**).
 3. Escaneie o QR code com o celular para abrir o mesmo painel lá.
+4. Mostre e esconda cada overlay pelo painel. Overlay oculto não aparece na live.
+
+Os links separados de cada overlay continuam funcionando (aba **Links → Links separados**), caso queira um overlay
+só numa cena ou numa ordem de camadas diferente.
 
 Dicas do painel:
 
@@ -69,7 +78,7 @@ Dicas do painel:
   o ímã gruda na grade e os outros overlays aparecem apagados para não ficar um em cima do outro.
 - **Botões**: a primeira aba tem botões grandes (pontos do placar, já volto, timer, transição, sorteio,
   contadores, mostrar/esconder telas e **Esconder tudo**) para usar o celular como um Stream Deck.
-- **Transição**: deixe a fonte da transição por cima de todas no OBS, aperte o botão e troque de cena
+- **Transição**: com a fonte única ela já fica por cima de tudo; com links separados, deixe a fonte da transição por cima de todas no OBS, aperte o botão e troque de cena
   quando a faixa cobrir a tela.
 
 ## Instalar como app no celular
