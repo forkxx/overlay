@@ -116,3 +116,8 @@ body {
 .modal h2 { margin: 0; font-size: 1.1rem; }
 .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
 .kbd { display: inline-block; background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; font-size: .85em; }
+
+.brand { display: flex; align-items: center; gap: 10px; color: #f2f3f7; }
+.brand-name { font-family: 'Chakra Petch', Inter, sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: .08em; line-height: 1; }
+.brand-sub { font-size: .8rem; font-weight: 600; color: var(--muted); padding-top: 3px; }
+@media (max-width: 360px) { .brand-sub { display: none; } }

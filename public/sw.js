@@ -1,6 +1,6 @@
 // Service worker simples: sempre tenta a rede primeiro (para o painel e os overlays
 // pegarem a versão mais nova) e usa o cache só se estiver sem internet.
-const CACHE = 'overlay-v1'
+const CACHE = 'overlay-v2'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
