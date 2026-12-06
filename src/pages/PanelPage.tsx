@@ -6,6 +6,9 @@ import { useModuleState, useServerNow } from '../sync/hooks'
 import { generateRoomId, getSavedRoom, isValidRoomId, overlayUrl, panelUrl, saveRoom } from '../sync/room'
 import { getStore } from '../sync/store'
 import { CopyField, QrCode } from '../components/ui'
+import { InstallAppButton } from '../components/InstallApp'
+import { ConnectRoom } from '../components/ConnectRoom'
+import { isStandalone } from '../pwa'
 
 const OBS_TAB = 'obs'
 
@@ -20,8 +23,11 @@ export function PanelPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const urlRoom = params.get('sala')
+  // No app instalado do iPhone o armazenamento é separado do Safari: em vez de criar
+  // uma sala nova sem querer, pedimos o link da sala.
   const room = useMemo(
-    () => (isValidRoomId(urlRoom) ? urlRoom : getSavedRoom() ?? generateRoomId()),
+    () =>
+      isValidRoomId(urlRoom) ? urlRoom : getSavedRoom() ?? (isStandalone() ? null : generateRoomId()),
     [urlRoom],
   )
   const [tab, setTab] = useState<string>(MODULES[0].id)
@@ -29,9 +35,29 @@ export function PanelPage() {
 
   // mantém a sala na URL e salva neste aparelho
   useEffect(() => {
+    if (!room) return
     saveRoom(room)
     if (urlRoom !== room) navigate(`/?sala=${room}`, { replace: true })
   }, [room, urlRoom, navigate])
+
+  const footer = (
+    <footer className="panel-footer">
+      <InstallAppButton />
+    </footer>
+  )
+
+  if (!room) {
+    return (
+      <div className="panel">
+        <header className="panel-header"><h1>🎮 Overlays da Live</h1></header>
+        <ConnectRoom
+          onConnect={(r) => navigate(`/?sala=${r}`, { replace: true })}
+          onNew={() => navigate(`/?sala=${generateRoomId()}`, { replace: true })}
+        />
+        {footer}
+      </div>
+    )
+  }
 
   const current = MODULES.find((m) => m.id === tab)
 
@@ -120,6 +146,7 @@ export function PanelPage() {
           </>
         )}
       </main>
+      {footer}
     </div>
   )
 }

@@ -50,6 +50,15 @@ Sem Firebase configurado o site roda em **modo local**: o painel só controla ov
 2. No OBS: **Fontes → + → Navegador**, cole o link do overlay, largura **1920**, altura **1080**.
 3. Escaneie o QR code com o celular para abrir o mesmo painel lá.
 
+## Instalar como app no celular
+
+No rodapé do painel tem o botão **📲 Instalar app no celular**. No Android (Chrome) ele instala direto;
+no iPhone mostra o passo a passo (Safari → Compartilhar → Adicionar à Tela de Início).
+Abra o painel pelo QR code antes de instalar, para o app já abrir na sua sala.
+
+Os ícones são provisórios: para trocar a logo, substitua os arquivos em `public/icons/` mantendo os mesmos nomes
+(`icon-192.png`, `icon-512.png`, `maskable-512.png` com margem de segurança, `apple-touch-icon.png` 180x180, `favicon.png`).
+
 ## Rodar no seu PC (desenvolvimento)
 
 ```bash
