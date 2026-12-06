@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_LOOK, lookOf, useAppearance, type ModLook } from '../appearance'
 import { useRoom } from '../sync/RoomContext'
 import { Icon } from './Icon'
@@ -35,13 +36,23 @@ function Slider({
 /** Tamanho, transparência e ajuste fino de posição de um overlay (vale para todos). */
 export function LookControls({ moduleId }: { moduleId: string }) {
   const { room } = useRoom()
-  const { appearance, setLook, resetLook } = useAppearance(room)
+  const { appearance, loaded, setLook, resetLook } = useAppearance(room)
   const look = lookOf(appearance, moduleId)
   const set = (p: Partial<ModLook>) => setLook(moduleId, p)
   const changed = (Object.keys(DEFAULT_LOOK) as (keyof ModLook)[]).some((k) => look[k] !== DEFAULT_LOOK[k])
+  // aberto/fechado fica só por conta de quem toca no título: antes ele seguia "ajustado" e
+  // fechava sozinho quando um valor voltava ao padrão (ex.: seta para um lado e para o outro)
+  const [open, setOpen] = useState(changed)
+  // quando os dados chegam do servidor, abre se este overlay já estava ajustado (só uma vez)
+  const checked = useRef(false)
+  useEffect(() => {
+    if (!loaded || checked.current) return
+    checked.current = true
+    if (changed) setOpen(true)
+  }, [loaded, changed])
 
   return (
-    <details className="look" open={changed || undefined}>
+    <details className="look" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>
         <Icon name="sliders" size={18} /> Tamanho, transparência e posição
         {changed && <span className="pill-on">ajustado</span>}
