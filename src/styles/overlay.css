@@ -1,0 +1,79 @@
+/* ===== Base: página transparente de 1920x1080 para o OBS ===== */
+html.overlay-mode, html.overlay-mode body { background: transparent !important; overflow: hidden; }
+.ov-stage { position: fixed; inset: 0; pointer-events: none; font-family: Oswald, Inter, sans-serif; color: white; }
+.ov-error { font-family: Inter, sans-serif; color: white; background: #b91c1ccc; padding: 12px 16px; margin: 16px; border-radius: 8px; display: inline-block; }
+
+.ov-anchor { position: absolute; display: flex; padding: 40px; }
+.ov-top-left { top: 0; left: 0; }
+.ov-top-center { top: 0; left: 50%; transform: translateX(-50%); }
+.ov-top-right { top: 0; right: 0; }
+.ov-center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.ov-bottom-left { bottom: 0; left: 0; }
+.ov-bottom-center { bottom: 0; left: 50%; transform: translateX(-50%); }
+.ov-bottom-right { bottom: 0; right: 0; }
+
+/* animação padrão de entrar/sair */
+.scoreboard, .timer {
+  opacity: 0; transform: translateY(-20px) scale(.96);
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2);
+}
+.ov-bottom-center .scoreboard, [class*='ov-bottom'] .timer { transform: translateY(20px) scale(.96); }
+.scoreboard.is-visible, .timer.is-visible { opacity: 1; transform: none !important; }
+
+/* ===== Placar ===== */
+.scoreboard { display: flex; align-items: stretch; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
+.sb-team { display: flex; align-items: stretch; background: #12141c; }
+.sb-name {
+  display: flex; align-items: center; padding: 0 28px; font-size: 34px; font-weight: 500;
+  letter-spacing: .04em; text-transform: uppercase; min-width: 260px; white-space: nowrap;
+}
+.sb-left .sb-name { justify-content: flex-end; border-left: 8px solid var(--team); border-radius: 10px 0 0 10px; }
+.sb-right .sb-name { justify-content: flex-start; border-right: 8px solid var(--team); border-radius: 0 10px 10px 0; }
+.sb-left { border-radius: 10px 0 0 10px; }
+.sb-right { border-radius: 0 10px 10px 0; }
+.sb-score {
+  display: flex; align-items: center; justify-content: center; min-width: 86px; padding: 10px 18px;
+  background: var(--team); font-size: 54px; font-weight: 700; font-variant-numeric: tabular-nums;
+  animation: sb-pop .45s ease;
+}
+.sb-title {
+  display: flex; align-items: center; padding: 0 18px; background: #0a0b10; color: #c9cde0;
+  font-size: 22px; letter-spacing: .12em; text-transform: uppercase;
+}
+@keyframes sb-pop { 0% { transform: scale(1.35); filter: brightness(1.6); } 100% { transform: scale(1); filter: none; } }
+
+/* ===== Já volto ===== */
+.brb { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .6s ease; }
+.brb.is-visible { opacity: 1; }
+.brb-full {
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 55%),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 50%),
+    #0b0c12;
+  background-size: 200% 200%;
+  animation: brb-bg 14s ease-in-out infinite alternate;
+}
+@keyframes brb-bg { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.brb-banner { align-items: flex-end; padding-bottom: 80px; }
+.brb-box { text-align: center; transform: translateY(30px); transition: transform .6s cubic-bezier(.2, .9, .3, 1.1); }
+.brb.is-visible .brb-box { transform: none; }
+.brb-banner .brb-box { background: #0b0c12e6; border-bottom: 6px solid var(--accent); padding: 24px 56px; border-radius: 14px; }
+.brb-title { font-size: 150px; font-weight: 700; line-height: 1; letter-spacing: .03em; text-shadow: 0 6px 30px color-mix(in srgb, var(--accent) 60%, transparent); }
+.brb-banner .brb-title { font-size: 72px; }
+.brb-subtitle { font-family: Inter, sans-serif; font-size: 36px; color: #d5d8e6; margin-top: 18px; }
+.brb-banner .brb-subtitle { font-size: 24px; margin-top: 8px; }
+.brb-countdown {
+  display: inline-block; margin-top: 36px; padding: 10px 32px; border-radius: 999px;
+  background: var(--accent); font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.brb-banner .brb-countdown { font-size: 36px; margin-top: 14px; padding: 4px 20px; }
+
+/* ===== Timer ===== */
+.timer {
+  background: #12141ce6; border-radius: 14px; padding: 14px 30px 18px; text-align: center;
+  border-bottom: 5px solid #7c5cff; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45));
+}
+.timer-label { font-family: Inter, sans-serif; font-size: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: #b9bdd0; }
+.timer-value { font-size: 76px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.timer.is-finished { border-color: #e5484d; animation: timer-blink 1s ease-in-out infinite; }
+@keyframes timer-blink { 50% { filter: drop-shadow(0 0 24px #e5484d); } }

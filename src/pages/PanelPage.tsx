@@ -1,0 +1,125 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { MODULES } from '../modules/registry'
+import type { ModuleDef } from '../modules/types'
+import { useModuleState, useServerNow } from '../sync/hooks'
+import { generateRoomId, getSavedRoom, isValidRoomId, overlayUrl, panelUrl, saveRoom } from '../sync/room'
+import { getStore } from '../sync/store'
+import { CopyField, QrCode } from '../components/ui'
+
+const OBS_TAB = 'obs'
+
+function ModuleControl({ room, mod }: { room: string; mod: ModuleDef }) {
+  const { state, update, loaded } = useModuleState(room, mod)
+  const now = useServerNow()
+  if (!loaded) return <p className="muted">Carregando…</p>
+  return <mod.Control state={state} update={update} now={now} />
+}
+
+export function PanelPage() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const urlRoom = params.get('sala')
+  const room = useMemo(
+    () => (isValidRoomId(urlRoom) ? urlRoom : getSavedRoom() ?? generateRoomId()),
+    [urlRoom],
+  )
+  const [tab, setTab] = useState<string>(MODULES[0].id)
+  const mode = getStore().mode
+
+  // mantém a sala na URL e salva neste aparelho
+  useEffect(() => {
+    saveRoom(room)
+    if (urlRoom !== room) navigate(`/?sala=${room}`, { replace: true })
+  }, [room, urlRoom, navigate])
+
+  const current = MODULES.find((m) => m.id === tab)
+
+  return (
+    <div className="panel">
+      <header className="panel-header">
+        <h1>🎮 Overlays da Live</h1>
+        <span className={`badge ${mode === 'firebase' ? 'ok' : 'warn'}`}>
+          {mode === 'firebase' ? '● Online' : '● Modo local'}
+        </span>
+      </header>
+
+      {mode === 'local' && (
+        <div className="notice">
+          O Firebase ainda não foi configurado, então o painel só controla overlays abertos <b>neste mesmo
+          navegador</b>. Configure o Firebase (veja o README) para controlar pelo celular.
+        </div>
+      )}
+
+      <nav className="tabs">
+        {MODULES.map((m) => (
+          <button key={m.id} className={tab === m.id ? 'active' : ''} onClick={() => setTab(m.id)}>
+            <span className="tab-icon">{m.icon}</span>
+            {m.name}
+          </button>
+        ))}
+        <button className={tab === OBS_TAB ? 'active' : ''} onClick={() => setTab(OBS_TAB)}>
+          <span className="tab-icon">🔗</span>
+          Links
+        </button>
+      </nav>
+
+      <main className="panel-body">
+        {current && (
+          <section className="card">
+            <div className="card-head">
+              <h2>{current.icon} {current.name}</h2>
+              <a className="link" href={overlayUrl(room, current.id)} target="_blank" rel="noreferrer">
+                Ver overlay ↗
+              </a>
+            </div>
+            <ModuleControl key={current.id} room={room} mod={current} />
+          </section>
+        )}
+
+        {tab === OBS_TAB && (
+          <>
+            <section className="card">
+              <h2>📱 Controlar pelo celular</h2>
+              <p className="muted">Escaneie com a câmera do celular ou abra este link:</p>
+              <div className="qr-wrap"><QrCode value={panelUrl(room)} /></div>
+              <CopyField value={panelUrl(room)} />
+            </section>
+
+            <section className="card">
+              <h2>🎥 Links para o OBS</h2>
+              <p className="muted">
+                No OBS: <b>Fontes → + → Navegador</b>, cole o link, largura <b>1920</b> e altura <b>1080</b>.
+              </p>
+              <div className="stack">
+                {MODULES.map((m) => (
+                  <CopyField key={m.id} label={`${m.icon} ${m.name}`} value={overlayUrl(room, m.id)} />
+                ))}
+                <CopyField label="✨ Todos juntos (uma fonte só)" value={overlayUrl(room, 'tudo')} />
+              </div>
+            </section>
+
+            <section className="card">
+              <h2>🔑 Sua sala</h2>
+              <p className="muted">
+                O código da sala funciona como senha: quem tiver o link do painel consegue mexer nos seus
+                overlays. Não mostre o link na live.
+              </p>
+              <code className="mono room-code">{room}</code>
+              <button
+                className="btn danger"
+                onClick={() => {
+                  if (confirm('Criar uma sala nova? Os links atuais no OBS vão parar de funcionar.')) {
+                    navigate(`/?sala=${generateRoomId()}`, { replace: true })
+                  }
+                }}
+              >
+                Gerar sala nova
+              </button>
+            </section>
+          </>
+        )}
+      </main>
+    </div>
+  )
+}
