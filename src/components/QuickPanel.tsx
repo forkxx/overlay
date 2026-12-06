@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useRunner } from './useRunner'
 import { MODULES } from '../modules/registry'
 import { asList } from '../modules/types'
 import { useModuleState, useServerNow, type Updater } from '../sync/hooks'
@@ -14,6 +15,9 @@ import { raffleNames, spinRaffle, type RaffleState } from '../modules/sorteio'
 
 type Any = Record<string, unknown>
 
+/** Quantos OBS estão conectados (para o botão dizer "chegou no OBS"). */
+const ObsCount = createContext(0)
+
 function Big({
   children,
   onClick,
@@ -24,22 +28,42 @@ function Big({
   disabled,
 }: {
   children: ReactNode
-  onClick: () => void
+  onClick: () => unknown
   color?: string
   active?: boolean
   icon?: IconName
   small?: boolean
   disabled?: boolean
 }) {
+  const obs = useContext(ObsCount)
+  const [status, setStatus] = useState<'' | 'sending' | 'ok'>('')
+  useEffect(() => {
+    if (status !== 'ok') return
+    const id = setTimeout(() => setStatus(''), 1600)
+    return () => clearTimeout(id)
+  }, [status])
+  const click = () => {
+    navigator.vibrate?.(15)
+    const r = onClick()
+    if (r instanceof Promise) {
+      setStatus('sending')
+      r.then(() => setStatus('ok'), () => setStatus(''))
+    }
+  }
   return (
     <button
-      className={`qb ${active ? 'is-on' : ''} ${small ? 'qb-small' : ''}`}
+      className={`qb ${active ? 'is-on' : ''} ${small ? 'qb-small' : ''} ${status ? 'is-' + status : ''}`}
       style={color ? { ['--qc' as string]: color } : undefined}
-      onClick={onClick}
+      onClick={click}
       disabled={disabled}
     >
       {icon && <Icon name={icon} size={small ? 20 : 28} />}
       <span>{children}</span>
+      {status && (
+        <span className="qb-status" role="status">
+          {status === 'sending' ? 'enviando…' : obs > 0 ? '✓ chegou no OBS' : '✓ salvo'}
+        </span>
+      )}
     </button>
   )
 }
@@ -63,13 +87,22 @@ export function QuickPanel() {
   const raffle = get<RaffleState>('sorteio')
   const toggles = ['placar', 'versus', 'tabela', 'chave', 'encerramento'].map((id) => all.find((a) => a.mod.id === id)!)
 
-  const hideAll = () => all.forEach((a) => typeof a.state.visible === 'boolean' && a.state.visible && a.update({ visible: false }))
+  const { obs } = useRunner()
+  const hideAll = () => {
+    navigator.vibrate?.([20, 40, 20])
+    all.forEach((a) => typeof a.state.visible === 'boolean' && a.state.visible && a.update({ visible: false }))
+  }
   const anyVisible = all.some((a) => a.state.visible === true)
   const score = (side: 'left' | 'right', d: number) =>
     sb.update((s) => ({ ...s, [side]: { ...s[side], score: Math.max(0, s[side].score + d) } }))
 
   return (
+    <ObsCount.Provider value={obs}>
     <div className="quick">
+      <p className={`runner ${obs > 0 ? 'ok' : 'off'}`}>
+        <i />
+        {obs > 0 ? `${obs} ${obs === 1 ? 'fonte do OBS conectada' : 'fontes do OBS conectadas'}` : 'Nenhum OBS conectado nesta sala agora'}
+      </p>
       <div className="qgrid">
         {(['left', 'right'] as const).map((side) => (
           <Big key={side} color={sb.state[side].color} onClick={() => score(side, 1)}>
@@ -128,5 +161,6 @@ export function QuickPanel() {
         <Icon name="eyeOff" /> Esconder tudo
       </button>
     </div>
+    </ObsCount.Provider>
   )
 }

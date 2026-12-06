@@ -24,6 +24,11 @@ export function roomPath(room: string, moduleId: string) {
   return `salas/${room}/modulos/${moduleId}`
 }
 
+/** Outros dados da sala: aparencia, times, automacoes, comandos, obs, lider */
+export function roomData(room: string, key: string) {
+  return `salas/${room}/${key}`
+}
+
 /** URL base do site (funciona tanto local quanto no GitHub Pages) */
 export function siteBase() {
   return window.location.origin + window.location.pathname
@@ -31,6 +36,11 @@ export function siteBase() {
 
 export function panelUrl(room: string) {
   return `${siteBase()}#/?sala=${room}`
+}
+
+/** Link que dispara uma ação (botão do Stream Deck, atalho do celular). */
+export function actionUrl(room: string, actionId: string) {
+  return `${siteBase()}#/acao/${actionId}?sala=${room}`
 }
 
 export function overlayUrl(room: string, overlayId: string) {

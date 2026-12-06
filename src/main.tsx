@@ -6,6 +6,8 @@ import './styles/panel.css'
 import './styles/overlay.css'
 import './styles/overlay-modules.css'
 import './styles/panel-extra.css'
+import './styles/overlay-themes.css'
+import './styles/panel-v3.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

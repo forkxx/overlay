@@ -2,9 +2,12 @@ import type { ControlProps } from '../types'
 import { buildRounds, roundName, type BracketState, type MatchResult } from './index'
 import { Field } from '../../components/ui'
 import { ShowButton } from '../../components/ListTools'
+import { useTeams } from '../../components/Teams'
+import { Icon } from '../../components/Icon'
 
 export function BracketControl({ state, update }: ControlProps<BracketState>) {
   const { rounds, champion } = buildRounds(state)
+  const { teams } = useTeams()
   const setResult = (key: string, p: Partial<MatchResult>) =>
     update((s) => {
       const cur: MatchResult = Object.assign({ a: 0, b: 0, w: 0 }, (s.results ?? {})[key])
@@ -30,6 +33,15 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
       <Field label="Times, um por linha, na ordem dos jogos (1º x 2º, 3º x 4º...)">
         <textarea className="input" rows={Math.min(state.size, 8)} value={state.teams} onChange={(e) => update({ teams: e.target.value })} />
       </Field>
+
+      {teams.length > 0 && (
+        <button
+          className="btn"
+          onClick={() => update({ teams: teams.slice(0, state.size).map((t) => t.name).join('\n'), results: {} })}
+        >
+          <Icon name="users" size={18} /> Usar os times do cadastro ({Math.min(teams.length, state.size)} de {state.size})
+        </button>
+      )}
 
       <p className="muted">Toque no time que venceu. O vencedor avança sozinho para a próxima fase.</p>
       {rounds.map((round, ri) => (

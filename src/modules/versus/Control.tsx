@@ -2,6 +2,7 @@ import type { ControlProps } from '../types'
 import type { VersusState, VsTeam } from './index'
 import { Field, Toggle } from '../../components/ui'
 import { ShowButton } from '../../components/ListTools'
+import { TeamPicker } from '../../components/Teams'
 import { useOtherModule } from '../../sync/RoomContext'
 import { scoreboard } from '../scoreboard'
 
@@ -31,6 +32,15 @@ export function VersusControl({ state, update }: ControlProps<VersusState>) {
           const t = state[side]
           return (
             <div key={side} className="team-card stack-sm" style={{ borderColor: state.fromScoreboard ? sb[side].color : t.color }}>
+              {!state.fromScoreboard && (
+                <TeamPicker onPick={(x) => setTeam(side, { name: x.name, tag: x.tag, color: x.color, logoUrl: x.logoUrl })} />
+              )}
+              {state.fromScoreboard && (
+                <TeamPicker
+                  label="Sigla e logo do cadastro"
+                  onPick={(x) => setTeam(side, { tag: x.tag, logoUrl: x.logoUrl })}
+                />
+              )}
               {!state.fromScoreboard && (
                 <div className="row">
                   <input className="input grow" value={t.name} onChange={(e) => setTeam(side, { name: e.target.value })} aria-label="Nome do time" />

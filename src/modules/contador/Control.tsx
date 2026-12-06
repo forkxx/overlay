@@ -1,7 +1,7 @@
 import type { ControlProps } from '../types'
-import { asList, move, uid } from '../types'
+import { asList, uid } from '../types'
 import { bumpCounter, type CounterItem, type CounterState } from './index'
-import { RowTools, ShowButton } from '../../components/ListTools'
+import { moveTo, RowTools, ShowButton } from '../../components/ListTools'
 import { PositionPicker } from '../../components/PositionPicker'
 import { Icon } from '../../components/Icon'
 import { Num } from '../../components/Num'
@@ -18,15 +18,14 @@ export function CounterControl({ state, update }: ControlProps<CounterState>) {
       <ShowButton visible={state.visible} onToggle={() => update({ visible: !state.visible })} />
 
       {items.map((it, i) => (
-        <div key={it.id} className="sub-card stack-sm" style={{ borderColor: it.color }}>
+        <div key={it.id} className="sub-card stack-sm" data-sort-row style={{ borderColor: it.color }}>
           <div className="list-row">
             <input type="color" className="color" value={it.color} onChange={(e) => patch(i, { color: e.target.value })} aria-label="Cor" />
             <input className="input grow" value={it.label} onChange={(e) => patch(i, { label: e.target.value })} aria-label="Nome do contador" />
             <RowTools
-              first={i === 0}
-              last={i === items.length - 1}
-              onUp={() => setItems(move(items, i, -1))}
-              onDown={() => setItems(move(items, i, 1))}
+              index={i}
+              count={items.length}
+              onMoveTo={(to) => setItems(moveTo(items, i, to))}
               onRemove={() => setItems(items.filter((_, j) => j !== i))}
             />
           </div>

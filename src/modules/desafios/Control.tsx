@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { ControlProps } from '../types'
-import { asList, move, uid } from '../types'
+import { asList, uid } from '../types'
 import type { Challenge, ChallengesState } from './index'
 import { Field, Toggle } from '../../components/ui'
-import { RowTools, ShowButton } from '../../components/ListTools'
+import { moveTo, RowTools, ShowButton } from '../../components/ListTools'
 import { PositionPicker } from '../../components/PositionPicker'
 import { Icon } from '../../components/Icon'
 
@@ -34,10 +34,9 @@ export function ChallengesControl({ state, update }: ControlProps<ChallengesStat
             </button>
             <input className="input grow" value={it.text} onChange={(e) => patch(i, { text: e.target.value })} aria-label="Desafio" />
             <RowTools
-              first={i === 0}
-              last={i === items.length - 1}
-              onUp={() => setItems(move(items, i, -1))}
-              onDown={() => setItems(move(items, i, 1))}
+              index={i}
+              count={items.length}
+              onMoveTo={(to) => setItems(moveTo(items, i, to))}
               onRemove={() => setItems(items.filter((_, j) => j !== i))}
             />
           </div>
