@@ -8,10 +8,21 @@ Site que gera e controla overlays para a live (OBS → Browser Source), com pain
 
 | Overlay | O que faz |
 |---|---|
-| 🏆 Placar | Dois times com nome, cor e pontos; inverter lados; título (MD3, Final...) |
-| ⏸️ Já volto | Tela cheia ou banner com mensagens prontas (JÁ VOLTO, INTERVALO...) e contagem "volto em X min" |
-| ⏱️ Timer | Contagem regressiva ou cronômetro, com texto ao terminar e posição na tela |
-| ✨ Todos juntos | Uma única fonte no OBS com todos os overlays |
+| Placar | Dois times com nome, cor e pontos; inverter lados; título (MD3, Final...) |
+| Já volto | Tela cheia ou banner com mensagens prontas, contagem "volto em X min", nome do canal, logo, redes no rodapé e a música do Tocando agora |
+| Timer | Contagem regressiva ou cronômetro, com texto ao terminar e posição livre na tela |
+| Versus | Tela cheia de apresentação do confronto (usa os times do Placar ou nomes próprios, sigla ou logo) |
+| Contador | Vários contadores (mortes, kills, vitórias...) com +1 / −1 pelo celular |
+| Desafios | Checklist de metas da live, com barra de progresso |
+| Tocando agora | Música e artista num cartão, com capa opcional |
+| Redes | Suas redes trocando sozinhas (ou todas juntas) num canto |
+| Apoio | Patrocinadores ou parceiros trocando sozinhos, com frase ou cupom |
+| Tabela | Classificação de grupo/liga, ordenada pelos pontos, com classificados destacados |
+| Chave | Chave de eliminatória de 4, 8 ou 16 times; o vencedor avança sozinho |
+| Sorteio | Roleta que gira e para num nome da lista |
+| Encerramento | Tela final com destaques da live e a data da próxima |
+| Transição | Faixa com seu nome/logo que varre a tela ao trocar de cena |
+| Todos juntos | Uma única fonte no OBS com todos os overlays |
 
 ## Como funciona
 
@@ -46,9 +57,20 @@ Sem Firebase configurado o site roda em **modo local**: o painel só controla ov
 
 ## Usar na live
 
-1. Abra o painel no PC → aba **🔗 Links**.
+1. Abra o painel no PC → aba **Links**.
 2. No OBS: **Fontes → + → Navegador**, cole o link do overlay, largura **1920**, altura **1080**.
 3. Escaneie o QR code com o celular para abrir o mesmo painel lá.
+
+Dicas do painel:
+
+- **Prévia ao vivo**: no topo de cada aba aparece uma miniatura 16:9 igual ao que está no OBS. Se o overlay
+  estiver oculto, a prévia fica apagada. "Todos juntos" mostra todos os overlays na mesma tela.
+- **Posição**: nos overlays de canto, toque ou arraste na grade. A borda tracejada é a margem segura,
+  o ímã gruda na grade e os outros overlays aparecem apagados para não ficar um em cima do outro.
+- **Botões**: a primeira aba tem botões grandes (pontos do placar, já volto, timer, transição, sorteio,
+  contadores, mostrar/esconder telas e **Esconder tudo**) para usar o celular como um Stream Deck.
+- **Transição**: deixe a fonte da transição por cima de todas no OBS, aperte o botão e troque de cena
+  quando a faixa cobrir a tela.
 
 ## Instalar como app no celular
 

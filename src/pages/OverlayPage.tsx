@@ -4,6 +4,7 @@ import { getModule, MODULES } from '../modules/registry'
 import type { ModuleDef } from '../modules/types'
 import { useModuleState, useServerNow } from '../sync/hooks'
 import { isValidRoomId } from '../sync/room'
+import { RoomContext } from '../sync/RoomContext'
 
 function ModuleOverlay({ room, mod }: { room: string; mod: ModuleDef }) {
   const { state, loaded } = useModuleState(room, mod)
@@ -31,10 +32,12 @@ export function OverlayPage() {
   if (mods.length === 0) return <div className="ov-error">Overlay "{id}" não existe.</div>
 
   return (
-    <div className="ov-stage">
-      {mods.map((m) => (
-        <ModuleOverlay key={m.id} room={room} mod={m} />
-      ))}
-    </div>
+    <RoomContext.Provider value={{ room, modules: MODULES }}>
+      <div className="ov-stage">
+        {mods.map((m) => (
+          <ModuleOverlay key={m.id} room={room} mod={m} />
+        ))}
+      </div>
+    </RoomContext.Provider>
   )
 }

@@ -7,17 +7,27 @@ import { useModuleState, useServerNow } from '../sync/hooks'
 import { generateRoomId, getSavedRoom, isValidRoomId, overlayUrl, panelUrl, saveRoom } from '../sync/room'
 import { getStore } from '../sync/store'
 import { CopyField, QrCode } from '../components/ui'
+import { Icon } from '../components/Icon'
+import { Preview } from '../components/Preview'
+import { QuickPanel } from '../components/QuickPanel'
+import { RoomContext } from '../sync/RoomContext'
 import { InstallAppButton } from '../components/InstallApp'
 import { ConnectRoom } from '../components/ConnectRoom'
 import { isStandalone } from '../pwa'
 
 const OBS_TAB = 'obs'
+const QUICK_TAB = 'botoes'
 
 function ModuleControl({ room, mod }: { room: string; mod: ModuleDef }) {
   const { state, update, loaded } = useModuleState(room, mod)
   const now = useServerNow()
   if (!loaded) return <p className="muted">Carregando…</p>
-  return <mod.Control state={state} update={update} now={now} />
+  return (
+    <>
+      <Preview mod={mod} state={state} now={now} />
+      <mod.Control state={state} update={update} now={now} />
+    </>
+  )
 }
 
 export function PanelPage() {
@@ -78,24 +88,29 @@ export function PanelPage() {
         </div>
       )}
 
-      <nav className="tabs">
+      <nav className="tabs" aria-label="Overlays">
+        <button className={tab === QUICK_TAB ? 'active' : ''} onClick={() => setTab(QUICK_TAB)}>
+          <Icon name="grid" className="tab-icon" />
+          Botões
+        </button>
         {MODULES.map((m) => (
           <button key={m.id} className={tab === m.id ? 'active' : ''} onClick={() => setTab(m.id)}>
-            <span className="tab-icon">{m.icon}</span>
+            <Icon name={m.icon} className="tab-icon" />
             {m.name}
           </button>
         ))}
         <button className={tab === OBS_TAB ? 'active' : ''} onClick={() => setTab(OBS_TAB)}>
-          <span className="tab-icon">🔗</span>
+          <Icon name="link" className="tab-icon" />
           Links
         </button>
       </nav>
 
+      <RoomContext.Provider value={{ room, modules: MODULES }}>
       <main className="panel-body">
         {current && (
           <section className="card">
             <div className="card-head">
-              <h2>{current.icon} {current.name}</h2>
+              <h2 className="title-icon"><Icon name={current.icon} /> {current.name}</h2>
               <a className="link" href={overlayUrl(room, current.id)} target="_blank" rel="noreferrer">
                 Ver overlay ↗
               </a>
@@ -104,30 +119,37 @@ export function PanelPage() {
           </section>
         )}
 
+        {tab === QUICK_TAB && (
+          <section className="card">
+            <h2 className="title-icon"><Icon name="grid" /> Botões rápidos</h2>
+            <QuickPanel />
+          </section>
+        )}
+
         {tab === OBS_TAB && (
           <>
             <section className="card">
-              <h2>📱 Controlar pelo celular</h2>
+              <h2 className="title-icon"><Icon name="phone" /> Controlar pelo celular</h2>
               <p className="muted">Escaneie com a câmera do celular ou abra este link:</p>
               <div className="qr-wrap"><QrCode value={panelUrl(room)} /></div>
               <CopyField value={panelUrl(room)} />
             </section>
 
             <section className="card">
-              <h2>🎥 Links para o OBS</h2>
+              <h2 className="title-icon"><Icon name="video" /> Links para o OBS</h2>
               <p className="muted">
                 No OBS: <b>Fontes → + → Navegador</b>, cole o link, largura <b>1920</b> e altura <b>1080</b>.
               </p>
               <div className="stack">
                 {MODULES.map((m) => (
-                  <CopyField key={m.id} label={`${m.icon} ${m.name}`} value={overlayUrl(room, m.id)} />
+                  <CopyField key={m.id} label={m.name} value={overlayUrl(room, m.id)} />
                 ))}
-                <CopyField label="✨ Todos juntos (uma fonte só)" value={overlayUrl(room, 'tudo')} />
+                <CopyField label="Todos juntos (uma fonte só)" value={overlayUrl(room, 'tudo')} />
               </div>
             </section>
 
             <section className="card">
-              <h2>🔑 Sua sala</h2>
+              <h2 className="title-icon"><Icon name="key" /> Sua sala</h2>
               <p className="muted">
                 O código da sala funciona como senha: quem tiver o link do painel consegue mexer nos seus
                 overlays. Não mostre o link na live.
@@ -147,6 +169,7 @@ export function PanelPage() {
           </>
         )}
       </main>
+      </RoomContext.Provider>
       {footer}
     </div>
   )

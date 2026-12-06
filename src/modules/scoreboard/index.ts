@@ -19,7 +19,7 @@ export interface ScoreboardState {
 export const scoreboard: ModuleDef<ScoreboardState> = {
   id: 'placar',
   name: 'Placar',
-  icon: '🏆',
+  icon: 'trophy',
   description: 'Placar entre dois times ou jogadores',
   defaults: {
     visible: true,
