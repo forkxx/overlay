@@ -81,6 +81,36 @@ Dicas do painel:
 - **Transição**: com a fonte única ela já fica por cima de tudo; com links separados, deixe a fonte da transição por cima de todas no OBS, aperte o botão e troque de cena
   quando a faixa cobrir a tela.
 
+## Novidades do painel
+
+- **Menu por grupos com busca**: no PC fica numa barra lateral; no celular, uma barra fixa embaixo com Botões,
+  seus favoritos e Menu. Em **Editar menu**, a ★ fixa nos favoritos e o olho tira do menu o que você não usa.
+- **Painel de PC**: em telas largas, menu à esquerda, controles no meio e prévia grande à direita.
+- **Modo ensaio** (botão no topo): as mudanças ficam num rascunho e só vão ao ar ao apertar **Publicar no ar**.
+  Botões rápidos, atalhos e Stream Deck continuam indo direto.
+- **Arrastar para reordenar**: segure a alça ⋮⋮ nas listas (redes, desafios, apoio, contadores, times).
+- **Times**: cadastre nome, sigla, cor e logo uma vez e escolha na lista no Placar, Versus, Tabela e Chave.
+- **Confirmação**: o celular vibra ao tocar e os botões grandes mostram "✓ chegou no OBS". O topo mostra quantos OBS estão conectados.
+- **Atalhos de teclado** (PC): `1`/`2` ponto, `Shift+1`/`Shift+2` tira ponto, `B` já volto, `T` timer, `S` sorteio,
+  `X` transição, `P` placar, `V` versus, `H` esconder tudo, `?` mostra a lista.
+- **Automações**: regras como "quando o timer zerar, mostrar o Já volto" ou "a cada 15 min, mostrar Redes por 20 s".
+  Quem executa é o OBS (um overlay aberto nele); sem OBS, o painel aberto assume.
+- **Visual**: temas prontos (Padrão, eSports, Neon, Clean, Retrô) para todos os overlays.
+- **Tamanho, transparência e posição**: em cada overlay, controles de tamanho (50–150%), opacidade e deslocamento.
+
+## Stream Deck
+
+Cada botão do Stream Deck manda um comando para a sala pelo Firebase, e o overlay aberto no OBS executa.
+
+1. No app do Stream Deck, abra a **Marketplace** e instale o plugin grátis **API Ninja** (BarRaider).
+2. Arraste a ação **API Ninja** para um botão.
+3. No painel, aba **Stream Deck**, escolha a ação e copie o **endereço** e o **corpo**. No plugin: método **POST**,
+   cole o endereço, tipo de conteúdo `application/json` e cole o corpo.
+4. Use **Testar este comando agora** no painel para conferir.
+
+Precisa do Firebase configurado e do OBS aberto com um overlay da sala. Comandos com mais de 30 s de atraso são ignorados.
+Também há um **link de ação** por botão (`#/acao/<id>?sala=...`) para atalhos do celular, Touch Portal ou Companion.
+
 ## Instalar como app no celular
 
 No rodapé do painel tem o botão **📲 Instalar app no celular**. No Android (Chrome) ele instala direto;

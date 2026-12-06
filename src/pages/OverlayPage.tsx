@@ -5,12 +5,18 @@ import type { ModuleDef } from '../modules/types'
 import { useModuleState, useServerNow } from '../sync/hooks'
 import { isValidRoomId } from '../sync/room'
 import { RoomContext } from '../sync/RoomContext'
+import { startExecutor } from '../sync/executor'
+import { Appear, lookOf, themeClass, useAppearance, type Appearance } from '../appearance'
 
-function ModuleOverlay({ room, mod }: { room: string; mod: ModuleDef }) {
+function ModuleOverlay({ room, mod, appearance }: { room: string; mod: ModuleDef; appearance: Appearance }) {
   const { state, loaded } = useModuleState(room, mod)
   const now = useServerNow()
   if (!loaded) return null
-  return <mod.Overlay state={state} now={now} />
+  return (
+    <Appear id={mod.id} look={lookOf(appearance, mod.id)} state={state}>
+      <mod.Overlay state={state} now={now} />
+    </Appear>
+  )
 }
 
 /** Página carregada no OBS (Browser Source). Fundo transparente. */
@@ -18,13 +24,18 @@ export function OverlayPage() {
   const { id = '' } = useParams()
   const [params] = useSearchParams()
   const room = params.get('sala')
+  const valid = isValidRoomId(room)
+  const { appearance } = useAppearance(valid ? room : '')
 
   useEffect(() => {
     document.documentElement.classList.add('overlay-mode')
     return () => document.documentElement.classList.remove('overlay-mode')
   }, [])
 
-  if (!isValidRoomId(room)) {
+  // o OBS fica aberto a live toda: ele roda os comandos do Stream Deck e as automações
+  useEffect(() => (valid ? startExecutor(room, 'obs') : undefined), [valid, room])
+
+  if (!valid) {
     return <div className="ov-error">Link sem sala. Copie o link do overlay pelo painel.</div>
   }
 
@@ -33,9 +44,9 @@ export function OverlayPage() {
 
   return (
     <RoomContext.Provider value={{ room, modules: MODULES }}>
-      <div className="ov-stage">
+      <div className={`ov-stage ${themeClass(appearance.theme)}`}>
         {mods.map((m) => (
-          <ModuleOverlay key={m.id} room={room} mod={m} />
+          <ModuleOverlay key={m.id} room={room} mod={m} appearance={appearance} />
         ))}
       </div>
     </RoomContext.Provider>

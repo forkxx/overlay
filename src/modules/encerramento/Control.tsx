@@ -1,8 +1,8 @@
 import type { ControlProps } from '../types'
-import { asList, move, uid } from '../types'
+import { asList, uid } from '../types'
 import type { OutroStat, OutroState } from './index'
 import { Field } from '../../components/ui'
-import { RowTools, ShowButton } from '../../components/ListTools'
+import { moveTo, RowTools, ShowButton } from '../../components/ListTools'
 import { Icon } from '../../components/Icon'
 
 export function OutroControl({ state, update }: ControlProps<OutroState>) {
@@ -26,11 +26,10 @@ export function OutroControl({ state, update }: ControlProps<OutroState>) {
               <input className="input grow" value={s.label} onChange={(e) => patch(i, { label: e.target.value })} aria-label="Nome" />
               <input className="input" style={{ maxWidth: 130 }} value={s.value} onChange={(e) => patch(i, { value: e.target.value })} aria-label="Valor" />
               <RowTools
-                first={i === 0}
-                last={i === stats.length - 1}
-                onUp={() => setStats(move(stats, i, -1))}
-                onDown={() => setStats(move(stats, i, 1))}
-                onRemove={() => setStats(stats.filter((_, j) => j !== i))}
+              index={i}
+              count={stats.length}
+              onMoveTo={(to) => setStats(moveTo(stats, i, to))}
+              onRemove={() => setStats(stats.filter((_, j) => j !== i))}
               />
             </div>
           ))}

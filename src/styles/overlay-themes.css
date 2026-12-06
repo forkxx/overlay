@@ -1,0 +1,76 @@
+/* ===== Temas prontos (aba Visual). A classe tema-* fica no .ov-stage. ===== */
+.ov-layer { position: absolute; inset: 0; transition: transform .25s ease, opacity .25s ease; }
+
+/* ---------- eSports: cantos retos e cortes na diagonal ---------- */
+.tema-esports .sb-team, .tema-esports .sb-name, .tema-esports .sb-left, .tema-esports .sb-right { border-radius: 0 !important; }
+.tema-esports .sb-team { background: #0b0d14; }
+.tema-esports .scoreboard { clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%); filter: none; }
+.tema-esports .sb-title { background: #fff; color: #0b0c12; font-weight: 700; }
+.tema-esports .timer, .tema-esports .ov-card, .tema-esports .counter, .tema-esports .music,
+.tema-esports .social, .tema-esports .sponsor, .tema-esports .brb-banner .brb-box {
+  border-radius: 0; background: #0b0d14f5; filter: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+.tema-esports .social-icon, .tema-esports .music-cover { border-radius: 0; }
+.tema-esports .ov-label, .tema-esports .timer-label { color: #fff; letter-spacing: .22em; }
+.tema-esports .counter-value { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+
+/* ---------- Neon: contorno brilhante ciano e rosa ---------- */
+.tema-neon { --neo1: #22e4ff; --neo2: #ff3cd6; }
+.tema-neon .sb-team { background: #120626; }
+.tema-neon .scoreboard { filter: drop-shadow(0 0 10px #ff3cd6aa) drop-shadow(0 0 24px #22e4ff66); }
+.tema-neon .sb-name { text-shadow: 0 0 14px var(--neo1); }
+.tema-neon .sb-score { text-shadow: 0 0 14px #fff9; }
+.tema-neon .sb-title { background: #0b0418; color: var(--neo1); }
+.tema-neon .timer, .tema-neon .ov-card, .tema-neon .counter, .tema-neon .music,
+.tema-neon .social, .tema-neon .sponsor, .tema-neon .brb-banner .brb-box {
+  background: #120626eb; filter: none;
+  box-shadow: 0 0 0 2px var(--neo1) inset, 0 0 26px #ff3cd688, 0 0 52px #22e4ff44;
+}
+.tema-neon .timer { border-bottom-color: var(--neo2); }
+.tema-neon .timer-value, .tema-neon .music-title, .tema-neon .sponsor-name, .tema-neon .social-handle,
+.tema-neon .brb-title, .tema-neon .outro-title { text-shadow: 0 0 18px var(--neo1), 0 0 36px var(--neo2); }
+.tema-neon .ov-label, .tema-neon .timer-label { color: var(--neo1); }
+.tema-neon .music-bars i { background: var(--neo2); box-shadow: 0 0 10px var(--neo2); }
+.tema-neon .brb-full, .tema-neon .ov-full-dim, .tema-neon .outro {
+  background: radial-gradient(circle at 20% 20%, #ff3cd655, transparent 55%), radial-gradient(circle at 80% 80%, #22e4ff44, transparent 50%), #0b0418;
+}
+
+/* ---------- Clean: placas brancas, texto escuro ---------- */
+.tema-clean * { font-family: Inter, system-ui, sans-serif !important; }
+.tema-clean .sb-team { background: #fff; color: #12141c; }
+.tema-clean .sb-name { font-weight: 800; letter-spacing: .02em; }
+.tema-clean .sb-score { font-weight: 800; }
+.tema-clean .sb-title { background: #eceef3; color: #5b6070; font-weight: 700; }
+.tema-clean .scoreboard { filter: drop-shadow(0 6px 16px #0003); }
+.tema-clean .timer, .tema-clean .ov-card, .tema-clean .counter, .tema-clean .music,
+.tema-clean .social, .tema-clean .sponsor, .tema-clean .brb-banner .brb-box {
+  background: #fffffff5; color: #12141c; filter: drop-shadow(0 6px 16px #0003);
+}
+.tema-clean .timer-value, .tema-clean .counter-label { font-weight: 800; }
+.tema-clean .counter-value { color: #fff; }
+.tema-clean .ov-label, .tema-clean .timer-label, .tema-clean .music-artist, .tema-clean .sponsor-line,
+.tema-clean .ch-progress, .tema-clean .brb-banner .brb-subtitle { color: #5b6070; }
+.tema-clean .ch-box { border-color: #c5c8d2; }
+.tema-clean .ch-bar { background: #0000001a; }
+.tema-clean .social-dots i { background: #0003; }
+.tema-clean .social-dots i.on { background: #12141c; }
+
+/* ---------- Retrô: papel creme, contorno grosso, sombra dura ---------- */
+.tema-retro * { font-family: 'Courier New', Courier, monospace !important; font-weight: 700; }
+.tema-retro .scoreboard { filter: none; outline: 4px solid #2a1d0f; box-shadow: 8px 8px 0 #2a1d0f; border-radius: 0; }
+.tema-retro .sb-team, .tema-retro .sb-name, .tema-retro .sb-left, .tema-retro .sb-right { border-radius: 0 !important; background: #f5e6c8; color: #2a1d0f; }
+.tema-retro .sb-title { background: #2a1d0f; color: #f5e6c8; }
+.tema-retro .timer, .tema-retro .ov-card, .tema-retro .counter, .tema-retro .music,
+.tema-retro .social, .tema-retro .sponsor, .tema-retro .brb-banner .brb-box {
+  background: #f5e6c8; color: #2a1d0f; border: 4px solid #2a1d0f; border-radius: 0; filter: none; box-shadow: 8px 8px 0 #2a1d0f;
+}
+.tema-retro .timer { border-bottom-width: 4px; }
+.tema-retro .ov-label, .tema-retro .timer-label, .tema-retro .music-artist, .tema-retro .sponsor-line,
+.tema-retro .ch-progress, .tema-retro .brb-banner .brb-subtitle { color: #6b5232; }
+.tema-retro .social-icon, .tema-retro .music-cover { border-radius: 0; border: 3px solid #2a1d0f; }
+.tema-retro .ch-box { border-color: #2a1d0f; border-radius: 0; }
+.tema-retro .brb-full, .tema-retro .ov-full-dim, .tema-retro .outro {
+  background: repeating-linear-gradient(0deg, #2a1d0f 0 3px, #33240f 3px 6px);
+}
+.tema-retro .brb-title, .tema-retro .outro-title { color: #f5e6c8; text-shadow: 6px 6px 0 #d94f2b; }

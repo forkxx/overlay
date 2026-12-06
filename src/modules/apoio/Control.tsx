@@ -1,8 +1,8 @@
 import type { ControlProps } from '../types'
-import { asList, move, uid } from '../types'
+import { asList, uid } from '../types'
 import type { Sponsor, SponsorsState } from './index'
 import { Field } from '../../components/ui'
-import { RowTools, ShowButton } from '../../components/ListTools'
+import { moveTo, RowTools, ShowButton } from '../../components/ListTools'
 import { PositionPicker } from '../../components/PositionPicker'
 import { Icon } from '../../components/Icon'
 
@@ -16,15 +16,14 @@ export function SponsorsControl({ state, update }: ControlProps<SponsorsState>) 
       <ShowButton visible={state.visible} onToggle={() => update({ visible: !state.visible })} />
 
       {items.map((it, i) => (
-        <div key={it.id} className="sub-card stack-sm">
+        <div key={it.id} className="sub-card stack-sm" data-sort-row>
           <div className="list-row">
             <input type="color" className="color" value={it.color} onChange={(e) => patch(i, { color: e.target.value })} aria-label="Cor" />
             <input className="input grow" value={it.name} onChange={(e) => patch(i, { name: e.target.value })} aria-label="Nome" placeholder="Nome" />
             <RowTools
-              first={i === 0}
-              last={i === items.length - 1}
-              onUp={() => setItems(move(items, i, -1))}
-              onDown={() => setItems(move(items, i, 1))}
+              index={i}
+              count={items.length}
+              onMoveTo={(to) => setItems(moveTo(items, i, to))}
               onRemove={() => setItems(items.filter((_, j) => j !== i))}
             />
           </div>

@@ -4,6 +4,7 @@ import { points, type StandingRow, type StandingsState } from './index'
 import { Field, Toggle } from '../../components/ui'
 import { ShowButton } from '../../components/ListTools'
 import { Icon } from '../../components/Icon'
+import { TeamPicker, useTeams } from '../../components/Teams'
 
 function Stepper({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
   return (
@@ -22,6 +23,8 @@ export function StandingsControl({ state, update }: ControlProps<StandingsState>
   const rows = asList<StandingRow>(state.rows)
   const setRows = (next: StandingRow[]) => update({ rows: next })
   const patch = (i: number, p: Partial<StandingRow>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...p } : r)))
+  const { teams } = useTeams()
+  const missing = teams.filter((t) => !rows.some((r) => r.name.trim().toLowerCase() === t.name.trim().toLowerCase()))
 
   return (
     <div className="stack">
@@ -62,6 +65,20 @@ export function StandingsControl({ state, update }: ControlProps<StandingsState>
         </button>
         <button className="btn danger" onClick={() => setRows(rows.map((r) => ({ ...r, w: 0, l: 0, pts: 0 })))}>Zerar tabela</button>
       </div>
+      {missing.length > 0 && (
+        <div className="row wrap">
+          <button
+            className="btn"
+            onClick={() => setRows([...rows, ...missing.map((t) => ({ id: uid(), name: t.name, color: t.color, w: 0, l: 0, pts: 0 }))])}
+          >
+            <Icon name="users" size={18} /> Adicionar os {missing.length} times do cadastro
+          </button>
+          <TeamPicker
+            label="Adicionar um time do cadastro"
+            onPick={(t) => setRows([...rows, { id: uid(), name: t.name, color: t.color, w: 0, l: 0, pts: 0 }])}
+          />
+        </div>
+      )}
 
       <Toggle label="Calcular pontos pelas vitórias" checked={state.autoPoints} onChange={(autoPoints) => update({ autoPoints })} />
       <div className="row wrap">

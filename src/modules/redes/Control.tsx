@@ -1,9 +1,9 @@
 import type { ControlProps } from '../types'
-import { asList, move, uid } from '../types'
+import { asList, uid } from '../types'
 import type { SocialItem, SocialsState } from './index'
 import { NETWORKS, type Network } from './networks'
 import { Field } from '../../components/ui'
-import { RowTools, ShowButton } from '../../components/ListTools'
+import { moveTo, RowTools, ShowButton } from '../../components/ListTools'
 import { PositionPicker } from '../../components/PositionPicker'
 import { Icon } from '../../components/Icon'
 
@@ -24,10 +24,9 @@ export function SocialsControl({ state, update }: ControlProps<SocialsState>) {
             </select>
             <input className="input grow" value={it.handle} onChange={(e) => patch(i, { handle: e.target.value })} aria-label="Usuário" />
             <RowTools
-              first={i === 0}
-              last={i === items.length - 1}
-              onUp={() => setItems(move(items, i, -1))}
-              onDown={() => setItems(move(items, i, 1))}
+              index={i}
+              count={items.length}
+              onMoveTo={(to) => setItems(moveTo(items, i, to))}
               onRemove={() => setItems(items.filter((_, j) => j !== i))}
             />
           </div>

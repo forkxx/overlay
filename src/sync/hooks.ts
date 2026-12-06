@@ -3,7 +3,7 @@ import type { ModuleDef } from '../modules/types'
 import { roomPath } from './room'
 import { getStore } from './store'
 
-function mergeDefaults<T extends object>(defaults: T, remote: Partial<T> | null): T {
+export function mergeDefaults<T extends object>(defaults: T, remote: Partial<T> | null): T {
   if (!remote) return defaults
   const out: Record<string, unknown> = { ...(defaults as Record<string, unknown>) }
   // O Firebase não guarda listas vazias: se a sala já existe e a lista sumiu, ela está vazia
@@ -21,7 +21,8 @@ function mergeDefaults<T extends object>(defaults: T, remote: Partial<T> | null)
   return out as T
 }
 
-export type Updater<T> = (next: Partial<T> | ((s: T) => T)) => void
+/** Muda o estado. A promessa resolve quando o servidor confirmou a gravação. */
+export type Updater<T> = (next: Partial<T> | ((s: T) => T)) => Promise<void>
 
 /** Estado sincronizado de um módulo. Funciona igual no painel e no overlay. */
 export function useModuleState<T extends object>(
@@ -48,7 +49,9 @@ export function useModuleState<T extends object>(
       const value = typeof next === 'function' ? next(prev) : { ...prev, ...next }
       stateRef.current = value
       setState(value)
-      getStore().set(path, value).catch((err) => console.error('[overlay] erro ao salvar', err))
+      return getStore()
+        .set(path, value)
+        .catch((err) => console.error('[overlay] erro ao salvar', err))
     },
     [path],
   )
@@ -71,4 +74,26 @@ export function useTick(ms = 250, enabled = true) {
     const id = setInterval(() => setN((n) => n + 1), ms)
     return () => clearInterval(id)
   }, [ms, enabled])
+}
+
+/** Qualquer dado da sala (times, aparência, automações...), com valor padrão. */
+export function useSynced<T>(path: string | null, fallback: T): { value: T; set: (v: T) => Promise<void>; loaded: boolean } {
+  const [value, setValue] = useState<T>(fallback)
+  const [loaded, setLoaded] = useState(false)
+  const fb = useRef(fallback)
+  useEffect(() => {
+    if (!path) return
+    return getStore().subscribe<T>(path, (v) => {
+      setValue(v ?? fb.current)
+      setLoaded(true)
+    })
+  }, [path])
+  const set = useCallback(
+    (v: T) => {
+      setValue(v)
+      return path ? getStore().set(path, v) : Promise.resolve()
+    },
+    [path],
+  )
+  return { value, set, loaded }
 }

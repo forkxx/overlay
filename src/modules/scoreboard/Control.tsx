@@ -1,6 +1,7 @@
 import type { ControlProps } from '../types'
 import type { ScoreboardState, Team } from './index'
 import { Field, Toggle } from '../../components/ui'
+import { TeamPicker } from '../../components/Teams'
 
 export function ScoreboardControl({ state, update }: ControlProps<ScoreboardState>) {
   const setTeam = (side: 'left' | 'right', patch: Partial<Team>) =>
@@ -32,6 +33,7 @@ export function ScoreboardControl({ state, update }: ControlProps<ScoreboardStat
                   aria-label="Cor do time"
                 />
               </div>
+              <TeamPicker label="Trocar pelo time do cadastro" onPick={(t) => setTeam(side, { name: t.name, color: t.color })} />
               <div className="score-row">
                 <button className="btn big" onClick={() => bump(side, -1)} aria-label="Diminuir">−</button>
                 <span className="score-value">{team.score}</span>
