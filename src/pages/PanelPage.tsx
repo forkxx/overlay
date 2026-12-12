@@ -106,6 +106,25 @@ function ModuleControl({ room, mod, rehearsal }: { room: string; mod: ModuleDef;
   )
 }
 
+/** Sem OBS na sala, nada do que se muda aqui chega na live: avisa bem visível. */
+function NoObsNotice({ onLinks }: { onLinks: () => void }) {
+  const { obs, loaded } = useRunner()
+  const [late, setLate] = useState(false)
+  // espera o OBS avisar que está conectado antes de reclamar
+  useEffect(() => {
+    const t = setTimeout(() => setLate(true), 4000)
+    return () => clearTimeout(t)
+  }, [])
+  if (!loaded || !late || obs > 0) return null
+  return (
+    <div className="notice">
+      <b>Nenhum OBS está nesta sala agora</b>, então mostrar/esconder daqui não muda a live. Se o OBS está
+      aberto, ele está usando o link de outra sala: copie o link em{' '}
+      <button className="link" onClick={onLinks}>Links</button> e cole na fonte de navegador do OBS.
+    </div>
+  )
+}
+
 function ObsBadge() {
   const { obs } = useRunner()
   return (
@@ -218,6 +237,8 @@ export function PanelPage() {
           navegador</b>. Configure o Firebase (veja o README) para controlar pelo celular.
         </div>
       )}
+
+      <NoObsNotice onLinks={() => setTab('obs')} />
 
       <div className="panel-layout">
         <Nav tab={tab} setTab={setTab} menu={menu} />
