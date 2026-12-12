@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MODULES } from '../modules/registry'
 import { Icon, type IconName } from './Icon'
+import { useModuleState } from '../sync/hooks'
+import { useRoom } from '../sync/RoomContext'
 
 export interface NavItem {
   id: string
@@ -75,6 +77,20 @@ export function useMenuPrefs() {
 
 type Prefs = ReturnType<typeof useMenuPrefs>
 
+type Vis = { visible?: unknown }
+
+/** Estado "na live" de cada overlay que tem mostrar/esconder (MODULES é fixo: a ordem dos hooks não muda). */
+function useLiveToggles() {
+  const { room } = useRoom()
+  const all = MODULES.map((m) => ({ id: m.id, ...useModuleState<Vis>(room, m as never) }))
+  const out = new Map<string, { on: boolean; toggle: () => void }>()
+  for (const a of all) {
+    if (typeof (MODULES.find((m) => m.id === a.id)?.defaults as Vis)?.visible !== 'boolean' || !a.loaded) continue
+    out.set(a.id, { on: a.state.visible === true, toggle: () => a.update((s) => ({ ...s, visible: s.visible !== true })) })
+  }
+  return out
+}
+
 /* ---------- lista agrupada (usada na barra lateral do PC e no menu do celular) ---------- */
 
 function GroupedList({
@@ -91,6 +107,7 @@ function GroupedList({
   query: string
 }) {
   const { prefs, toggleFav, toggleHidden } = menu
+  const live = useLiveToggles()
   const q = query.trim().toLowerCase()
   const visible = (i: NavItem) => (editing || !prefs.hidden.includes(i.id)) && (!q || i.name.toLowerCase().includes(q))
   const favs = prefs.fav.map((id) => NAV_ITEMS.find((i) => i.id === id)).filter((i): i is NavItem => !!i && visible(i))
@@ -98,6 +115,7 @@ function GroupedList({
   const row = (i: NavItem, inFav = false) => {
     const isFav = prefs.fav.includes(i.id)
     const isHidden = prefs.hidden.includes(i.id)
+    const lv = live.get(i.id)
     return (
       <li key={(inFav ? 'f-' : '') + i.id} className={`nav-row ${isHidden ? 'is-hidden' : ''}`}>
         <button
@@ -109,6 +127,17 @@ function GroupedList({
           <span className="grow">{i.name}</span>
           {isFav && !editing && !inFav && <span className="nav-star" aria-label="favorito">★</span>}
         </button>
+        {!editing && lv && (
+          <button
+            className={`nav-tool nav-live ${lv.on ? 'on' : ''}`}
+            onClick={lv.toggle}
+            aria-pressed={lv.on}
+            aria-label={lv.on ? `Esconder ${i.name} da live` : `Mostrar ${i.name} na live`}
+            title={lv.on ? 'Na live agora. Clique para esconder' : 'Fora da live. Clique para mostrar'}
+          >
+            <Icon name={lv.on ? 'eye' : 'eyeOff'} size={16} />
+          </button>
+        )}
         {editing && (
           <>
             <button
@@ -122,10 +151,11 @@ function GroupedList({
             <button
               className="nav-tool"
               onClick={() => toggleHidden(i.id)}
-              aria-label={isHidden ? `Mostrar ${i.name} no menu` : `Esconder ${i.name} do menu`}
+              aria-label={isHidden ? `Voltar ${i.name} para o menu` : `Tirar ${i.name} do menu`}
+              title={isHidden ? 'Voltar para o menu' : 'Tirar do menu (não mexe na live)'}
               aria-pressed={isHidden}
             >
-              <Icon name={isHidden ? 'eyeOff' : 'eye'} size={16} />
+              <Icon name={isHidden ? 'plus' : 'minus'} size={16} />
             </button>
           </>
         )}
@@ -170,7 +200,7 @@ function NavHead({ query, setQuery, editing, setEditing }: { query: string; setQ
       <button className={`chip ${editing ? 'active' : ''}`} onClick={() => setEditing(!editing)}>
         {editing ? 'Pronto' : 'Editar menu'}
       </button>
-      {editing && <p className="muted small nav-hint">★ fixa nos favoritos. O olho tira do menu (o overlay continua funcionando).</p>}
+      {editing && <p className="muted small nav-hint">★ fixa nos favoritos. − tira do menu (não esconde da live). Para mostrar ou esconder na live, use o olho ao lado de cada overlay fora deste modo.</p>}
     </div>
   )
 }

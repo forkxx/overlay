@@ -33,6 +33,8 @@
 .nav-star { color: var(--warn); font-size: .8rem; }
 .nav-tool { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); cursor: pointer; font-size: 1rem; }
 .nav-tool.on { color: var(--warn); border-color: #f5a52466; }
+.nav-live { width: 34px; height: 34px; }
+.nav-live.on { color: #3ddc97; border-color: #3ddc9766; background: #3ddc9714; }
 .side-keys { margin-top: 14px; }
 
 .bottom-nav {
@@ -156,3 +158,4 @@
   .sheet, .toast, .list-row, [data-sort-row], .ov-layer { animation: none !important; transition: none !important; }
 }
 .size-presets { gap: 6px; }
+button.link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-decoration: underline; color: inherit; font-weight: 600; }
