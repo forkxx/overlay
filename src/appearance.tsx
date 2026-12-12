@@ -5,7 +5,7 @@ import { roomData } from './sync/room'
 
 /** Tamanho, transparência e ajuste de posição de um overlay. */
 export interface ModLook {
-  /** 50 a 150 (%) */
+  /** 20 a 200 (%) */
   scale: number
   /** 20 a 100 (%) */
   opacity: number
@@ -78,6 +78,29 @@ function origin(state: unknown): string {
     return `${p.x}% ${p.y}%`
   }
   return '50% 50%'
+}
+
+export const SCALE_MIN = 20
+export const SCALE_MAX = 200
+
+/**
+ * Tamanho vindo do link da fonte do OBS, que vale por cima do painel:
+ * &tamanho=60 (todos os overlays a 60%) ou &tamanho=placar:60,apoio:80 (um por um).
+ * Os dois jeitos podem ir juntos: &tamanho=70,placar:50.
+ */
+export function parseSizeParam(raw: string | null): { all?: number; mods: Record<string, number> } {
+  const out: { all?: number; mods: Record<string, number> } = { mods: {} }
+  const clamp = (n: number) => Math.min(SCALE_MAX, Math.max(SCALE_MIN, n))
+  for (const part of (raw ?? '').split(',')) {
+    const t = part.trim().replace('%', '')
+    if (!t) continue
+    const [a, b] = t.includes(':') ? t.split(':') : ['', t]
+    const n = Number(b)
+    if (!Number.isFinite(n) || n <= 0) continue
+    if (a) out.mods[a.trim()] = clamp(n)
+    else out.all = clamp(n)
+  }
+  return out
 }
 
 /** Aplica tamanho, transparência e deslocamento num overlay. */
