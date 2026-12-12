@@ -19,6 +19,11 @@ html.overlay-mode, html.overlay-mode body { background: transparent !important; 
 }
 .ov-bottom-center .scoreboard, .pl-b .timer { transform: translateY(20px) scale(.96); }
 .scoreboard.is-visible, .timer.is-visible { opacity: 1; transform: none !important; }
+/* escondido de verdade (nenhum tema consegue trazer de volta); a saída ainda anima antes de sumir */
+.scoreboard:not(.is-visible), .timer:not(.is-visible) {
+  visibility: hidden;
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2), visibility 0s linear .35s;
+}
 
 /* ===== Placar ===== */
 .scoreboard { display: flex; align-items: stretch; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
