@@ -39,7 +39,12 @@ export function OverlayPage() {
     return <div className="ov-error">Link sem sala. Copie o link do overlay pelo painel.</div>
   }
 
-  const mods = id === 'tudo' ? MODULES : [getModule(id)].filter((m): m is ModuleDef => !!m)
+  // &sem=timer,placar tira overlays da fonte (não aparecem de jeito nenhum, seja qual for o estado salvo)
+  const without = new Set((params.get('sem') ?? '').split(',').map((s) => s.trim()).filter(Boolean))
+  const mods = (id === 'tudo' ? MODULES : [getModule(id)].filter((m): m is ModuleDef => !!m)).filter(
+    (m) => !without.has(m.id),
+  )
+  if (mods.length === 0 && without.size) return null
   if (mods.length === 0) return <div className="ov-error">Overlay "{id}" não existe.</div>
 
   return (
