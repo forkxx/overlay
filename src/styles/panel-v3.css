@@ -155,3 +155,4 @@
 @media (prefers-reduced-motion: reduce) {
   .sheet, .toast, .list-row, [data-sort-row], .ov-layer { animation: none !important; transition: none !important; }
 }
+.size-presets { gap: 6px; }

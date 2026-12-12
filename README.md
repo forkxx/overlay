@@ -96,7 +96,8 @@ Dicas do painel:
 - **Automações**: regras como "quando o timer zerar, mostrar o Já volto" ou "a cada 15 min, mostrar Redes por 20 s".
   Quem executa é o OBS (um overlay aberto nele); sem OBS, o painel aberto assume.
 - **Visual**: temas prontos (Padrão, eSports, Neon, Clean, Retrô) para todos os overlays.
-- **Tamanho, transparência e posição**: em cada overlay, controles de tamanho (50–150%), opacidade e deslocamento.
+- **Tamanho, transparência e posição**: em cada overlay, controles de tamanho (20–200%, com botões prontos de 25% a 125%), opacidade e deslocamento.
+- **Tamanho pelo link do OBS**: `&tamanho=60` deixa todos os overlays da fonte a 60%; `&tamanho=placar:50,apoio:70` muda um por um. Vale por cima do painel.
 
 ## Stream Deck
 
