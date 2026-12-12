@@ -85,7 +85,7 @@ export function QuickPanel() {
   const counter = get<CounterState>('contador')
   const tr = get<TransitionState>('transicao')
   const raffle = get<RaffleState>('sorteio')
-  const toggles = ['placar', 'versus', 'tabela', 'chave', 'encerramento'].map((id) => all.find((a) => a.mod.id === id)!)
+  const toggles = ['placar', 'timer', 'versus', 'tabela', 'chave', 'encerramento'].map((id) => all.find((a) => a.mod.id === id)!)
 
   const { obs } = useRunner()
   const hideAll = () => {

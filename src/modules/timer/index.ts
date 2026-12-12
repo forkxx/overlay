@@ -42,7 +42,9 @@ export const timer: ModuleDef<TimerState> = {
   icon: 'timer',
   description: 'Contagem regressiva ou cronômetro',
   defaults: {
-    visible: true,
+    // começa escondido: sem isso o "Começa em 05:00" aparecia na live (principalmente na fonte única
+    // com todos os overlays) enquanto o timer nunca tinha sido mexido no painel
+    visible: false,
     label: 'Começa em',
     mode: 'countdown',
     durationMs: 5 * 60_000,
