@@ -50,6 +50,12 @@ export interface BracketState {
   showRaces?: boolean
   /** brasas subindo no fundo (ligado se não definido) */
   embers?: boolean
+  /** efeito: linha acende quando alguém avança (ligado se não definido) */
+  fxLines?: boolean
+  /** efeito: placar rola quando muda (ligado se não definido) */
+  fxRoll?: boolean
+  /** jogo que está acontecendo agora (chave do jogo), com borda pulsando */
+  live?: string
   /** raça de cada jogador, pelo nome (passado por raceKey) */
   races?: Record<string, Race>
 }
@@ -74,6 +80,9 @@ export const bracket: ModuleDef<BracketState> = {
     showRaces: false,
     races: {},
     embers: true,
+    fxLines: true,
+    fxRoll: true,
+    live: '',
   },
   Control: BracketControl,
   Overlay: BracketOverlay,

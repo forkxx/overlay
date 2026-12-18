@@ -155,6 +155,31 @@
 .bk-match.is-final .bk-team-row { font-size: 34px; padding: 12px 18px; }
 .bk-dense .bk-team-row { font-size: 22px; padding: 4px 12px; }
 .bk-dense .bk-match.is-final .bk-team-row { font-size: 28px; padding: 8px 14px; }
+/* efeito: linha acende quando alguém avança */
+.bk-glow { position: absolute; pointer-events: none; border: 0 solid #b9a6ff; filter: drop-shadow(0 0 6px #9b84ff) drop-shadow(0 0 14px #7c5cffaa); z-index: 1;
+  animation: bk-draw .7s ease-out backwards, bk-pulse 2.6s ease-in-out .7s infinite; }
+.bk-glow-pair { right: -35px; width: 35px; border-right-width: 3px; }
+.bk-glow-pair.is-top { top: 25%; height: calc(25% + 1.5px); border-top-width: 3px; border-radius: 0 10px 0 0; }
+.bk-glow-pair.is-bottom { bottom: 25%; height: calc(25% + 1.5px); border-bottom-width: 3px; border-radius: 0 0 10px 0; animation-name: bk-draw-up, bk-pulse; }
+.bk-glow-out { right: -35px; top: 50%; width: 35px; border-top-width: 3px; }
+.bk-glow-in { left: -35px; top: 50%; width: 35px; border-top-width: 3px; animation-delay: .35s, 1.05s; }
+.bk-glow-champ { left: -38px; width: 38px; }
+@keyframes bk-draw { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bk-draw-up { from { clip-path: inset(100% 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bk-pulse { 50% { filter: drop-shadow(0 0 3px #9b84ff) drop-shadow(0 0 6px #7c5cff66); opacity: .8; } }
+/* efeito: jogo ao vivo */
+.bk-match.is-live { border-radius: 10px; outline: 3px solid #ff3b3b; outline-offset: 3px; animation: bk-live 1.3s ease-in-out infinite; }
+.bk-live-tag { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 2; background: #ff3b3b; color: white; font: 700 15px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 6px; }
+.bk-live-tag::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: white; vertical-align: 1px; animation: bk-blink 1s steps(2) infinite; }
+@keyframes bk-live { 50% { outline-color: #ff3b3b55; filter: drop-shadow(0 0 22px #ff3b3b99); } }
+@keyframes bk-blink { 50% { opacity: .2; } }
+/* efeito: placar girando */
+.bk-roll { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: bottom; }
+.bk-roll-track { display: flex; flex-direction: column; }
+.bk-roll-track.is-up { animation: bk-roll-up .7s cubic-bezier(.4, 1.6, .5, 1) forwards; }
+.bk-roll-track.is-down { animation: bk-roll-down .7s cubic-bezier(.4, 1.6, .5, 1) forwards; }
+@keyframes bk-roll-up { from { transform: translateY(0); } to { transform: translateY(-1.2em); } }
+@keyframes bk-roll-down { from { transform: translateY(-1.2em); } to { transform: translateY(0); } }
 .bk-champ {
   position: relative; margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
   padding: 26px 18px; border-radius: 14px; border: 3px solid #2b3040; background: #12141cf0; color: #8a90a2;
