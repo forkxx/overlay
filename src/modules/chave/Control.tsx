@@ -1,53 +1,44 @@
 import type { ControlProps } from '../types'
-import { buildRounds, roundName, type BracketState, type MatchResult } from './index'
-import { Field } from '../../components/ui'
+import {
+  buildBracket,
+  clampSize,
+  raceIcon,
+  raceKey,
+  RACES,
+  MAX_SIZE,
+  MIN_SIZE,
+  type BracketState,
+  type MatchResult,
+  type RoundView,
+} from './index'
+import { Field, Toggle } from '../../components/ui'
 import { ShowButton } from '../../components/ListTools'
 import { useTeams } from '../../components/Teams'
 import { Icon } from '../../components/Icon'
+import { PlayerName } from './PlayerName'
 
 export function BracketControl({ state, update }: ControlProps<BracketState>) {
-  const { rounds, champion } = buildRounds(state)
+  const b = buildBracket(state)
+  const size = clampSize(state.size)
+  const double = b.mode === 'double'
   const { teams } = useTeams()
   const setResult = (key: string, p: Partial<MatchResult>) =>
     update((s) => {
       const cur: MatchResult = Object.assign({ a: 0, b: 0, w: 0 }, (s.results ?? {})[key])
       return { ...s, results: { ...(s.results ?? {}), [key]: { ...cur, ...p } } }
     })
+  const setSize = (n: number) => update({ size: clampSize(n) })
+  const players = (state.teams ?? '').split('\n').map((t) => t.trim()).slice(0, size).filter(Boolean)
+  const byes = b.slots - size
 
-  return (
-    <div className="stack">
-      <ShowButton visible={state.visible} onToggle={() => update({ visible: !state.visible })} what="chave" />
-
-      <Field label="Título">
-        <input className="input" value={state.title} onChange={(e) => update({ title: e.target.value })} />
-      </Field>
-
-      <Field label="Número de times">
-        <div className="segmented seg-3">
-          {([4, 8, 16] as const).map((n) => (
-            <button key={n} className={state.size === n ? 'active' : ''} onClick={() => update({ size: n })}>{n}</button>
-          ))}
-        </div>
-      </Field>
-
-      <Field label="Times, um por linha, na ordem dos jogos (1º x 2º, 3º x 4º...)">
-        <textarea className="input" rows={Math.min(state.size, 8)} value={state.teams} onChange={(e) => update({ teams: e.target.value })} />
-      </Field>
-
-      {teams.length > 0 && (
-        <button
-          className="btn"
-          onClick={() => update({ teams: teams.slice(0, state.size).map((t) => t.name).join('\n'), results: {} })}
-        >
-          <Icon name="users" size={18} /> Usar os times do cadastro ({Math.min(teams.length, state.size)} de {state.size})
-        </button>
-      )}
-
-      <p className="muted">Toque no time que venceu. O vencedor avança sozinho para a próxima fase.</p>
-      {rounds.map((round, ri) => (
-        <div key={ri} className="stack-sm">
-          <span className="field-label">{roundName(ri, rounds.length)}</span>
-          {round.map((m) => (
+  const section = (rounds: RoundView[]) =>
+    rounds.map((round) => {
+      const matches = round.matches.filter((m) => !m.auto)
+      if (!matches.length) return null
+      return (
+        <div key={round.name} className="stack-sm">
+          <span className="field-label">{round.name}</span>
+          {matches.map((m) => (
             <div key={m.key} className="bk-ctl">
               {(['top', 'bottom'] as const).map((slot, k) => {
                 const name = m[slot]
@@ -60,7 +51,7 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
                       disabled={!name}
                       onClick={() => setResult(m.key, { w: win ? 0 : ((k + 1) as 1 | 2) })}
                     >
-                      {name ?? 'a definir'}
+                      {name ? <PlayerName name={name} state={state} className="bk-ctl-name" /> : 'a definir'}
                     </button>
                     <button className="btn icon-btn" onClick={() => setResult(m.key, { [scoreKey]: Math.max(0, m.r[scoreKey] - 1) })} aria-label="Menos">−</button>
                     <b className="stepper-value">{m.r[scoreKey]}</b>
@@ -71,8 +62,129 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
             </div>
           ))}
         </div>
-      ))}
-      {champion && <p className="muted">Campeão: <b>{champion}</b></p>}
+      )
+    })
+
+  return (
+    <div className="stack">
+      <ShowButton visible={state.visible} onToggle={() => update({ visible: !state.visible })} what="chave" />
+
+      <Field label="Título">
+        <input className="input" value={state.title} onChange={(e) => update({ title: e.target.value })} />
+      </Field>
+
+      <Field label={`Número de jogadores (${MIN_SIZE} a ${MAX_SIZE})`}>
+        <div className="bk-size">
+          <button className="btn icon-btn" onClick={() => setSize(size - 1)} disabled={size <= MIN_SIZE} aria-label="Menos">−</button>
+          <input
+            className="input bk-size-input"
+            type="number"
+            inputMode="numeric"
+            min={MIN_SIZE}
+            max={MAX_SIZE}
+            value={size}
+            onChange={(e) => setSize(Number(e.target.value))}
+          />
+          <button className="btn icon-btn" onClick={() => setSize(size + 1)} disabled={size >= MAX_SIZE} aria-label="Mais">+</button>
+          <div className="segmented seg-4 grow">
+            {[4, 8, 16, 32].map((n) => (
+              <button key={n} className={size === n ? 'active' : ''} onClick={() => setSize(n)}>{n}</button>
+            ))}
+          </div>
+        </div>
+        {byes > 0 && (
+          <span className="muted">
+            Chave de {b.slots}: {byes} {byes === 1 ? 'jogador passa' : 'jogadores passam'} direto na 1ª rodada.
+          </span>
+        )}
+      </Field>
+
+      <Field label="Formato">
+        <div className="segmented">
+          <button className={!double ? 'active' : ''} onClick={() => update({ mode: 'single' })}>Sem losers</button>
+          <button className={double ? 'active' : ''} onClick={() => update({ mode: 'double' })}>Com losers</button>
+        </div>
+      </Field>
+
+      {double && (
+        <>
+          <Toggle
+            label="Jogo extra se quem veio da losers vencer a grande final"
+            checked={!!state.reset}
+            onChange={(reset) => update({ reset })}
+          />
+          <Field label="Mostrar na tela">
+            <div className="segmented seg-3">
+              {([
+                ['all', 'Tudo'],
+                ['winners', 'Winners'],
+                ['losers', 'Losers'],
+              ] as const).map(([v, label]) => (
+                <button key={v} className={(state.view ?? 'all') === v ? 'active' : ''} onClick={() => update({ view: v })}>{label}</button>
+              ))}
+            </div>
+          </Field>
+        </>
+      )}
+
+      <Field label="Jogadores, um por linha, na ordem dos jogos (1º x 2º, 3º x 4º...)">
+        <textarea className="input" rows={Math.min(size, 8)} value={state.teams} onChange={(e) => update({ teams: e.target.value })} />
+      </Field>
+
+      {teams.length > 0 && (
+        <button
+          className="btn"
+          onClick={() => update({ teams: teams.slice(0, size).map((t) => t.name).join('\n'), results: {} })}
+        >
+          <Icon name="users" size={18} /> Usar os times do cadastro ({Math.min(teams.length, size)} de {size})
+        </button>
+      )}
+
+      <Toggle label="Mostrar a raça (Warcraft III) antes do nome" checked={!!state.showRaces} onChange={(showRaces) => update({ showRaces })} />
+      {state.showRaces && players.length > 0 && (
+        <div className="bk-races">
+          {players.map((p, i) => {
+            const key = raceKey(p)
+            const cur = state.races?.[key]
+            return (
+              <div key={`${i}-${p}`} className="bk-race-row">
+                <span className="bk-race-player">{p}</span>
+                <div className="bk-race-pick">
+                  {RACES.map((r) => (
+                    <button
+                      key={r.id}
+                      className={`bk-race-btn ${cur === r.id ? 'active' : ''}`}
+                      title={r.name}
+                      aria-label={`${p}: ${r.name}`}
+                      aria-pressed={cur === r.id}
+                      onClick={() =>
+                        update((s) => {
+                          const races = { ...(s.races ?? {}) }
+                          if (races[key] === r.id) delete races[key]
+                          else races[key] = r.id
+                          return { ...s, races }
+                        })
+                      }
+                    >
+                      <img src={raceIcon(r.id) ?? ''} alt="" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      <p className="muted">Toque em quem venceu. O vencedor avança sozinho{double ? ' e quem perde na winners cai para a losers' : ''}.</p>
+      {section(b.winners)}
+      {double && section(b.losers)}
+      {double && section(b.finals)}
+      {b.champion && (
+        <p className="muted">
+          Campeão: <b><PlayerName name={b.champion} state={state} className="bk-ctl-name" /></b>
+        </p>
+      )}
       <button className="btn danger" onClick={() => update({ results: {} })}>Limpar resultados</button>
     </div>
   )

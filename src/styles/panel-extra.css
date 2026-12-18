@@ -20,6 +20,7 @@
 textarea.input { resize: vertical; line-height: 1.4; }
 input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .segmented.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.segmented.seg-4 { grid-template-columns: repeat(4, 1fr); }
 .row.wrap > .field { flex: 1 1 140px; }
 
 .stepper { display: flex; flex-direction: column; gap: 2px; }
@@ -103,3 +104,20 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .more-links summary::after { content: '▾'; margin-left: auto; color: var(--muted); }
 .more-links[open] summary { margin-bottom: 12px; }
 .more-links[open] summary::after { content: '▴'; }
+
+/* Chave: tamanho, raças */
+.bk-size { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bk-size-input { width: 64px; text-align: center; -moz-appearance: textfield; }
+.bk-size-input::-webkit-inner-spin-button, .bk-size-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.bk-size .segmented { min-width: 180px; }
+.bk-ctl-name { display: inline-flex; align-items: center; min-width: 0; }
+.bk-ctl-name .bk-name-text { overflow: hidden; text-overflow: ellipsis; }
+.bk-ctl-name .bk-race { width: 20px; height: 20px; margin-right: 6px; object-fit: contain; flex: none; }
+.bk-races { display: flex; flex-direction: column; gap: 4px; }
+.bk-race-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; }
+.bk-race-player { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bk-race-pick { display: flex; gap: 4px; flex: none; }
+.bk-race-btn { width: 36px; height: 36px; padding: 3px; border-radius: 8px; border: 2px solid transparent; background: var(--card); cursor: pointer; opacity: .45; filter: grayscale(1); }
+.bk-race-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bk-race-btn:hover { opacity: .8; filter: none; }
+.bk-race-btn.active { opacity: 1; filter: none; border-color: var(--primary); }
