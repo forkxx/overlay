@@ -99,6 +99,8 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
         )}
       </Field>
 
+      <Toggle label="Brasas subindo no fundo" checked={state.embers !== false} onChange={(embers) => update({ embers })} />
+
       <Field label="Formato">
         <div className="segmented">
           <button className={!double ? 'active' : ''} onClick={() => update({ mode: 'single' })}>Sem losers</button>

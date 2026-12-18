@@ -3,6 +3,7 @@ import type { OverlayProps } from '../types'
 import { buildBracket, BYE, type BracketState, type MatchView, type RoundView, type Slot } from './index'
 import { Icon } from '../../components/Icon'
 import { PlayerName } from './PlayerName'
+import { Embers } from '../../components/Embers'
 
 function Match({ m, final, state }: { m: MatchView; final?: boolean; state: BracketState }) {
   const row = (name: Slot, score: number, win: boolean, lose: boolean) => (
@@ -67,6 +68,7 @@ export function BracketOverlay({ state }: OverlayProps<BracketState>) {
     return () => ro.disconnect()
   })
 
+  const embers = state.embers !== false
   const double = b.mode === 'double'
   const view = double ? state.view ?? 'all' : 'all'
   const rows = (rounds: RoundView[]) => Math.max(1, rounds[0]?.matches.length ?? 1)
@@ -108,7 +110,8 @@ export function BracketOverlay({ state }: OverlayProps<BracketState>) {
   )
 
   return (
-    <div className={`ov-full-dim bracket-wrap ${state.visible ? 'is-visible' : ''}`}>
+    <div className={`ov-full-dim bracket-wrap ${state.visible ? 'is-visible' : ''} ${embers ? 'has-embers' : ''}`}>
+      {embers && <Embers active={state.visible} />}
       <div ref={outer} className={`bracket ${dense ? 'bk-dense' : ''} ${double ? 'bk-double' : ''}`}>
         <div ref={box} className="bk-fit">
           {state.title && <div className="bk-title">{state.title}</div>}

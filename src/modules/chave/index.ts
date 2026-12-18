@@ -48,6 +48,8 @@ export interface BracketState {
   view?: BracketView
   /** mostra a raça do Warcraft III antes do nome */
   showRaces?: boolean
+  /** brasas subindo no fundo (ligado se não definido) */
+  embers?: boolean
   /** raça de cada jogador, pelo nome (passado por raceKey) */
   races?: Record<string, Race>
 }
@@ -71,6 +73,7 @@ export const bracket: ModuleDef<BracketState> = {
     view: 'all',
     showRaces: false,
     races: {},
+    embers: true,
   },
   Control: BracketControl,
   Overlay: BracketOverlay,
