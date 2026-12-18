@@ -25,7 +25,10 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
   const setResult = (key: string, p: Partial<MatchResult>) =>
     update((s) => {
       const cur: MatchResult = Object.assign({ a: 0, b: 0, w: 0 }, (s.results ?? {})[key])
-      return { ...s, results: { ...(s.results ?? {}), [key]: { ...cur, ...p } } }
+      const next = { ...cur, ...p }
+      // terminou o jogo que estava ao vivo: tira o "ao vivo"
+      const live = s.live === key && next.w ? '' : s.live ?? ''
+      return { ...s, live, results: { ...(s.results ?? {}), [key]: next } }
     })
   const setSize = (n: number) => update({ size: clampSize(n) })
   const players = (state.teams ?? '').split('\n').map((t) => t.trim()).slice(0, size).filter(Boolean)
@@ -39,7 +42,15 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
         <div key={round.name} className="stack-sm">
           <span className="field-label">{round.name}</span>
           {matches.map((m) => (
-            <div key={m.key} className="bk-ctl">
+            <div key={m.key} className={`bk-ctl ${state.live === m.key ? 'is-live' : ''}`}>
+              {m.top && m.bottom && !m.r.w && (
+                <button
+                  className={`bk-live-btn ${state.live === m.key ? 'active' : ''}`}
+                  onClick={() => update({ live: state.live === m.key ? '' : m.key })}
+                >
+                  ● {state.live === m.key ? 'Ao vivo agora' : 'Marcar ao vivo'}
+                </button>
+              )}
               {(['top', 'bottom'] as const).map((slot, k) => {
                 const name = m[slot]
                 const win = m.r.w === k + 1
@@ -100,6 +111,8 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
       </Field>
 
       <Toggle label="Brasas subindo no fundo" checked={state.embers !== false} onChange={(embers) => update({ embers })} />
+      <Toggle label="Linha acende quando alguém avança" checked={state.fxLines !== false} onChange={(fxLines) => update({ fxLines })} />
+      <Toggle label="Placar girando quando muda" checked={state.fxRoll !== false} onChange={(fxRoll) => update({ fxRoll })} />
 
       <Field label="Formato">
         <div className="segmented">
