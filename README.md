@@ -18,7 +18,7 @@ Site que gera e controla overlays para a live (OBS → Browser Source), com pain
 | Redes | Suas redes trocando sozinhas (ou todas juntas) num canto |
 | Apoio | Patrocinadores ou parceiros trocando sozinhos, com frase ou cupom |
 | Tabela | Classificação de grupo/liga, ordenada pelos pontos, com classificados destacados |
-| Chave | Chave de eliminatória de 2 a 32 jogadores, com ou sem losers bracket (dupla eliminação); o vencedor avança sozinho e, se quiser, a raça do Warcraft III aparece antes do nome |
+| Chave | Chave de eliminatória de 2 a 32 jogadores, com ou sem losers bracket (dupla eliminação); o vencedor avança sozinho e, se quiser, a raça do Warcraft III aparece antes do nome; 8 fundos de pontinhos para escolher no painel |
 | Sorteio | Roleta que gira e para num nome da lista |
 | Encerramento | Tela final com destaques da live e a data da próxima |
 | Transição | Faixa com seu nome/logo que varre a tela ao trocar de cena |

@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react'
 import type { ControlProps } from '../types'
 import {
+  BRACKET_BGS,
+  bracketBg,
   buildBracket,
   clampSize,
   raceIcon,
@@ -109,6 +112,23 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
             Chave de {b.slots}: {byes} {byes === 1 ? 'jogador passa' : 'jogadores passam'} direto na 1ª rodada.
           </span>
         )}
+      </Field>
+
+      <Field label="Fundo">
+        <div className="bk-bg-grid">
+          {[{ id: '', name: 'Padrão', desc: 'Fundo do tema' }, ...BRACKET_BGS].map((o) => {
+            const on = bracketBg(state.bg) === o.id
+            return (
+              <button key={o.id || 'padrao'} className={`theme-card bk-bg-card ${on ? 'active' : ''}`} onClick={() => update({ bg: o.id })} aria-pressed={on} title={o.desc}>
+                <span className={`bk-bg-sample ${o.id ? `bkbg-${o.id}` : ''}`}>
+                  {o.id ? <span className="bk-dots" style={{ '--k': 0.6 } as CSSProperties}><i /></span> : <span className="bk-bg-default" />}
+                  <span className="bk-bg-acc" />
+                </span>
+                <span className="theme-name">{o.name}</span>
+              </button>
+            )
+          })}
+        </div>
       </Field>
 
       <Toggle label="Brasas subindo no fundo" checked={state.embers !== false} onChange={(embers) => update({ embers })} />
