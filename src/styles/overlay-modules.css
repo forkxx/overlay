@@ -151,6 +151,7 @@
 .bk-name { display: flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden; }
 .bk-name-text { overflow: hidden; text-overflow: ellipsis; }
 .bk-race { flex: none; width: 1.25em; height: 1.25em; margin-right: .35em; object-fit: contain; }
+.bk-flag { flex: none; width: 1.07em; height: .8em; margin-right: .4em; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #ffffff30, 0 2px 6px #0008; }
 .bk-score { min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
 .bk-match.is-final .bk-team-row { font-size: 34px; padding: 12px 18px; }
 .bk-dense .bk-team-row { font-size: 22px; padding: 4px 12px; }

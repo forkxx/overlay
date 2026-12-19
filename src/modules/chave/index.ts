@@ -56,6 +56,10 @@ export interface BracketState {
   fxRoll?: boolean
   /** jogo que está acontecendo agora (chave do jogo), com borda pulsando */
   live?: string
+  /** mostra a bandeira do país entre a raça e o nome */
+  showFlags?: boolean
+  /** país de cada jogador (código como "br"), pelo nome passado por raceKey */
+  flags?: Record<string, string>
   /** raça de cada jogador, pelo nome (passado por raceKey) */
   races?: Record<string, Race>
 }
@@ -80,6 +84,8 @@ export const bracket: ModuleDef<BracketState> = {
     showRaces: false,
     races: {},
     embers: true,
+    showFlags: false,
+    flags: {},
     fxLines: true,
     fxRoll: true,
     live: '',

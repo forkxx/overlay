@@ -124,3 +124,11 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .bk-ctl.is-live { border-color: #ff3b3b; box-shadow: 0 0 0 1px #ff3b3b55; }
 .bk-live-btn { align-self: flex-start; border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .bk-live-btn.active { background: #ff3b3b; border-color: #ff3b3b; color: white; }
+.bk-ctl-name .bk-flag { width: 20px; height: 15px; margin-right: 6px; border-radius: 2px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px #ffffff30; }
+.bk-race-row { flex-wrap: wrap; }
+.bk-flag-pick { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; max-width: 240px; }
+.bk-flag-pick img, .bk-flag-empty { width: 28px; height: 21px; border-radius: 3px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--border); }
+.bk-flag-empty { background: var(--card); }
+.bk-flag-pick select { flex: 1; min-width: 0; padding: 6px 8px; }
+.bk-race-row .bk-race-player { flex: 1 1 90px; min-width: 90px; }
+.bk-race-row .bk-flag-pick { max-width: none; }
