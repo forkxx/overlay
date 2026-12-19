@@ -132,3 +132,11 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .bk-flag-pick select { flex: 1; min-width: 0; padding: 6px 8px; }
 .bk-race-row .bk-race-player { flex: 1 1 90px; min-width: 90px; }
 .bk-race-row .bk-flag-pick { max-width: none; }
+
+/* chave: escolha do fundo de pontinhos */
+.bk-bg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 8px; }
+.bk-bg-card { padding: 6px 6px 8px; gap: 5px; font-size: .85rem; }
+.bk-bg-sample { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; }
+.bk-bg-default { position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, #7c5cff59, transparent 55%), radial-gradient(circle at 80% 80%, #7c5cff40, transparent 50%), #0b0c12; }
+/* tracinho com a cor de destaque que o fundo usa na chave */
+.bk-bg-acc { position: absolute; left: 50%; top: 50%; width: 38%; height: 16%; transform: translate(-50%, -50%); border-radius: 3px; background: #10121af2; border-left: 3px solid var(--bk-acc, #7c5cff); box-shadow: 0 0 10px #0008; }

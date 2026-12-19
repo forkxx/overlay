@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { OverlayProps } from '../types'
-import { buildBracket, BYE, type BracketState, type MatchView, type RoundView, type Slot } from './index'
+import { bracketBg, buildBracket, BYE, type BracketState, type MatchView, type RoundView, type Slot } from './index'
 import { Icon } from '../../components/Icon'
 import { PlayerName } from './PlayerName'
 import { Embers } from '../../components/Embers'
@@ -110,6 +110,7 @@ export function BracketOverlay({ state }: OverlayProps<BracketState>) {
   })
 
   const embers = state.embers !== false
+  const bg = bracketBg(state.bg)
   const fx: Fx = { lines: state.fxLines !== false, roll: state.fxRoll !== false, live: state.live || null }
   const double = b.mode === 'double'
   const view = double ? state.view ?? 'all' : 'all'
@@ -154,7 +155,8 @@ export function BracketOverlay({ state }: OverlayProps<BracketState>) {
   )
 
   return (
-    <div className={`ov-full-dim bracket-wrap ${state.visible ? 'is-visible' : ''} ${embers ? 'has-embers' : ''}`}>
+    <div className={`ov-full-dim bracket-wrap ${state.visible ? 'is-visible' : ''} ${embers ? 'has-embers' : ''} ${bg ? `bkbg-${bg}` : ''}`}>
+      {bg && <div className="bk-dots"><i /></div>}
       {embers && <Embers active={state.visible} />}
       <div ref={outer} className={`bracket ${dense ? 'bk-dense' : ''} ${double ? 'bk-double' : ''}`}>
         <div ref={box} className="bk-fit">

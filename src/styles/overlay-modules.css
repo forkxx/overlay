@@ -146,7 +146,7 @@
 .bk-team-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 16px; background: #12141cf0; border-left: 5px solid #2b3040; font-size: 28px; }
 .bk-team-row:first-child { border-radius: 10px 10px 0 0; border-bottom: 1px solid #ffffff12; }
 .bk-team-row:last-child { border-radius: 0 0 10px 10px; }
-.bk-team-row.is-win { background: #2a2350f2; border-left-color: #7c5cff; }
+.bk-team-row.is-win { background: var(--bk-win); border-left-color: var(--bk-acc); }
 .bk-team-row.is-lose, .bk-team-row.is-bye { color: #8a90a2; }
 .bk-name { display: flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden; }
 .bk-name-text { overflow: hidden; text-overflow: ellipsis; }
@@ -157,7 +157,7 @@
 .bk-dense .bk-team-row { font-size: 22px; padding: 4px 12px; }
 .bk-dense .bk-match.is-final .bk-team-row { font-size: 28px; padding: 8px 14px; }
 /* efeito: linha acende quando alguém avança */
-.bk-glow { position: absolute; pointer-events: none; border: 0 solid #b9a6ff; filter: drop-shadow(0 0 6px #9b84ff) drop-shadow(0 0 14px #7c5cffaa); z-index: 1;
+.bk-glow { position: absolute; pointer-events: none; border: 0 solid var(--bk-glow); filter: drop-shadow(0 0 6px var(--bk-glow)) drop-shadow(0 0 14px color-mix(in srgb, var(--bk-acc) 67%, transparent)); z-index: 1;
   animation: bk-draw .7s ease-out backwards, bk-pulse 2.6s ease-in-out .7s infinite; }
 .bk-glow-pair { right: -35px; width: 35px; border-right-width: 3px; }
 .bk-glow-pair.is-top { top: 25%; height: calc(25% + 1.5px); border-top-width: 3px; border-radius: 0 10px 0 0; }
@@ -167,7 +167,7 @@
 .bk-glow-champ { left: -38px; width: 38px; }
 @keyframes bk-draw { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes bk-draw-up { from { clip-path: inset(100% 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes bk-pulse { 50% { filter: drop-shadow(0 0 3px #9b84ff) drop-shadow(0 0 6px #7c5cff66); opacity: .8; } }
+@keyframes bk-pulse { 50% { filter: drop-shadow(0 0 3px var(--bk-glow)) drop-shadow(0 0 6px color-mix(in srgb, var(--bk-acc) 40%, transparent)); opacity: .8; } }
 /* efeito: jogo ao vivo */
 .bk-match.is-live { border-radius: 10px; outline: 3px solid #ff3b3b; outline-offset: 3px; animation: bk-live 1.3s ease-in-out infinite; }
 .bk-live-tag { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 2; background: #ff3b3b; color: white; font: 700 15px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 6px; }
@@ -188,8 +188,8 @@
 }
 .bk-champ .bk-name { justify-content: center; white-space: normal; }
 .bk-champ::before { left: -38px; width: 38px; }
-.bk-champ.is-set { color: white; border-color: #f5a524; box-shadow: 0 0 50px #f5a52455; }
-.bk-champ.is-set .icon { color: #f5a524; }
+.bk-champ.is-set { color: white; border-color: var(--bk-champ); box-shadow: 0 0 50px color-mix(in srgb, var(--bk-champ) 33%, transparent); }
+.bk-champ.is-set .icon { color: var(--bk-champ); }
 
 /* ===== Sorteio ===== */
 .raffle { display: flex; align-items: center; gap: 100px; padding: 0 80px; }
@@ -252,3 +252,53 @@
 @media (prefers-reduced-motion: reduce) {
   .music-bars i { animation: none; height: 32px; }
 }
+
+/* ===== Chave: fundos de pontinhos ===== */
+/* cor de destaque da chave (vencedor, linhas acesas, campeão); os fundos trocam */
+.bracket-wrap { --bk-acc: #7c5cff; --bk-win: #2a2350f2; --bk-champ: #f5a524; --bk-glow: #b9a6ff; --bk-title: #fff; }
+.bracket-wrap[class*='bkbg-'] { --bk-win: color-mix(in srgb, var(--bk-acc) 24%, #10121af2); --bk-champ: var(--bk-acc); --bk-glow: color-mix(in srgb, var(--bk-acc) 70%, white); }
+.bk-dots { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: var(--bg, #0b0c10); isolation: isolate; --k: 2.2; }
+.bk-dots::before, .bk-dots::after, .bk-dots > i { content: ''; position: absolute; inset: 0; }
+/* camada dos pontinhos: a cor vem de --ink (pode ser degradê) e a forma vem da máscara */
+.bk-dots::before {
+  --step: calc(var(--s, 14px) * var(--k)); --dot: calc(var(--d, 1.1px) * var(--k));
+  background: var(--ink);
+  -webkit-mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .3px * var(--k))) 0 0 / var(--step) var(--step), var(--fade, radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: var(--anim, none);
+}
+.bk-dots::after { background: var(--glow, none); }
+.bracket-wrap > .bk-dots ~ .embers { z-index: 0; }
+.bk-title { color: var(--bk-title); }
+
+.bkbg-grafite { --bg: #0b0c10; --ink: #ffffff2e; --bk-acc: #e9edf5; --glow: radial-gradient(ellipse 60% 50% at 50% 0%, #ffffff12, transparent 70%); }
+.bkbg-ciano { --bg: #050b10; --ink: radial-gradient(ellipse 80% 90% at 50% 0%, #4fe3ff 0%, #1d8fb0 45%, #0e3a4a 100%); --bk-acc: #3fd8ff; --d: 1.2px;
+  --glow: radial-gradient(ellipse 55% 45% at 50% -5%, #22c7ff38, transparent 70%), radial-gradient(ellipse 40% 30% at 50% 105%, #22c7ff1c, transparent 70%); }
+.bkbg-esmeralda { --bg: #08100c; --ink: #34e39a80; --bk-acc: #2ee59d; --s: 16px; --d: 1.3px;
+  --fade: linear-gradient(45deg, #000 0%, transparent 45%, transparent 60%, #000 100%);
+  --glow: radial-gradient(circle at 12% 88%, #1fd58a30, transparent 45%), radial-gradient(circle at 92% 8%, #1fd58a20, transparent 40%); }
+.bkbg-ouro { --bg: #0e0b06; --ink: linear-gradient(180deg, #ffd56a, #b9811f); --bk-acc: #f5b833; --bk-title: #ffe3a1; --s: 12px; --d: .9px;
+  --fade: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%);
+  --glow: radial-gradient(ellipse 70% 55% at 50% 110%, #f5a52440, transparent 70%); }
+.bkbg-tunel { --bg: #070a14; --ink: #7fb2ff73; --bk-acc: #5b9dff; --s: 18px; --d: 1.6px;
+  --fade: radial-gradient(circle at 50% 50%, transparent 18%, #000 60%);
+  --glow: radial-gradient(circle at 50% 50%, #2f6dff26, transparent 55%); }
+.bkbg-arena { --bg: #0f0607; --ink: #ff3b4766; --bk-acc: #ff3b47; --bk-title: #ffd9db; --s: 13px;
+  --fade: radial-gradient(ellipse 32% 110% at 50% -10%, #000 30%, transparent 100%);
+  --glow: radial-gradient(ellipse 30% 100% at 50% -10%, #ff2a3a30, transparent 100%), radial-gradient(ellipse 80% 40% at 50% 100%, #ff1f2f22, transparent 70%); }
+.bkbg-halftone { --bg: #0a0d10; --ink: #e6f0ff40; --bk-acc: #ffd34d; --s: 14px; --d: 1px;
+  --fade: linear-gradient(135deg, #000 0%, transparent 45%, transparent 60%, #000 100%);
+  --glow: linear-gradient(135deg, #ffffff0d, transparent 40%); }
+/* halftone: pontos maiores e amarelos só nos cantos */
+.bkbg-halftone .bk-dots > i {
+  --step: calc(14px * var(--k)); --dot: calc(2.4px * var(--k));
+  z-index: 1; background: #ffd34d; opacity: .5;
+  -webkit-mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .3px * var(--k))) calc(var(--step) / 2) calc(var(--step) / 2) / var(--step) var(--step), linear-gradient(135deg, #000 0%, transparent 28%, transparent 78%, #000 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.bkbg-terminal { --bg: #050a06; --ink: #a6ff4d70; --bk-acc: #a6ff4d; --s: 14px;
+  --fade: linear-gradient(0deg, transparent 0%, #000 50%, transparent 100%);
+  --anim: bk-dots-drift 6s linear infinite;
+  --glow: repeating-linear-gradient(0deg, #a6ff4d08 0 1px, transparent 1px 4px), radial-gradient(ellipse 70% 50% at 50% 50%, #6cff2a1c, transparent 70%); }
+@keyframes bk-dots-drift { to { -webkit-mask-position: 0 calc(14px * var(--k)), 0 0; mask-position: 0 calc(14px * var(--k)), 0 0; } }
+@media (prefers-reduced-motion: reduce) { .bk-dots::before { animation: none; } }

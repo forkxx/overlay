@@ -62,7 +62,23 @@ export interface BracketState {
   flags?: Record<string, string>
   /** raça de cada jogador, pelo nome (passado por raceKey) */
   races?: Record<string, Race>
+  /** fundo de pontinhos (id de BRACKET_BGS); vazio = fundo padrão */
+  bg?: string
 }
+
+/** Fundos de pontinhos da chave. Cada um tem a classe .bkbg-<id> no CSS, que também troca a cor de destaque. */
+export const BRACKET_BGS: { id: string; name: string; desc: string }[] = [
+  { id: 'grafite', name: 'Grafite limpo', desc: 'Pontinhos brancos discretos sumindo nas bordas' },
+  { id: 'ciano', name: 'Ciano holográfico', desc: 'Degradê ciano com luz vindo de cima' },
+  { id: 'esmeralda', name: 'Esmeralda', desc: 'Pontinhos verdes em cantos opostos' },
+  { id: 'ouro', name: 'Ouro sobe', desc: 'Pontinhos dourados subindo, brilho de troféu' },
+  { id: 'tunel', name: 'Azul túnel', desc: 'Pontinhos azuis com foco limpo no centro' },
+  { id: 'arena', name: 'Holofote de arena', desc: 'Feixe vermelho iluminando o meio' },
+  { id: 'halftone', name: 'Halftone', desc: 'Retícula nos cantos com toque amarelo' },
+  { id: 'terminal', name: 'Terminal', desc: 'Pontinhos lima descendo devagar' },
+]
+
+export const bracketBg = (id?: string) => (id && BRACKET_BGS.some((b) => b.id === id) ? id : '')
 
 export const MIN_SIZE = 2
 export const MAX_SIZE = 32
@@ -89,6 +105,7 @@ export const bracket: ModuleDef<BracketState> = {
     fxLines: true,
     fxRoll: true,
     live: '',
+    bg: '',
   },
   Control: BracketControl,
   Overlay: BracketOverlay,
