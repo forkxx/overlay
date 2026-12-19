@@ -16,6 +16,7 @@ import { ShowButton } from '../../components/ListTools'
 import { useTeams } from '../../components/Teams'
 import { Icon } from '../../components/Icon'
 import { PlayerName } from './PlayerName'
+import { countries, flagUrl, POPULAR_COUNT } from '../../components/flags'
 
 export function BracketControl({ state, update }: ControlProps<BracketState>) {
   const b = buildBracket(state)
@@ -156,35 +157,66 @@ export function BracketControl({ state, update }: ControlProps<BracketState>) {
       )}
 
       <Toggle label="Mostrar a raça (Warcraft III) antes do nome" checked={!!state.showRaces} onChange={(showRaces) => update({ showRaces })} />
-      {state.showRaces && players.length > 0 && (
+      <Toggle label="Mostrar a bandeira do jogador" checked={!!state.showFlags} onChange={(showFlags) => update({ showFlags })} />
+      {(state.showRaces || state.showFlags) && players.length > 0 && (
         <div className="bk-races">
           {players.map((p, i) => {
             const key = raceKey(p)
             const cur = state.races?.[key]
+            const flag = state.flags?.[key] ?? ''
+            const flagSrc = flag ? flagUrl(flag) : null
             return (
               <div key={`${i}-${p}`} className="bk-race-row">
                 <span className="bk-race-player">{p}</span>
-                <div className="bk-race-pick">
-                  {RACES.map((r) => (
-                    <button
-                      key={r.id}
-                      className={`bk-race-btn ${cur === r.id ? 'active' : ''}`}
-                      title={r.name}
-                      aria-label={`${p}: ${r.name}`}
-                      aria-pressed={cur === r.id}
-                      onClick={() =>
+                {state.showRaces && (
+                  <div className="bk-race-pick">
+                    {RACES.map((r) => (
+                      <button
+                        key={r.id}
+                        className={`bk-race-btn ${cur === r.id ? 'active' : ''}`}
+                        title={r.name}
+                        aria-label={`${p}: ${r.name}`}
+                        aria-pressed={cur === r.id}
+                        onClick={() =>
+                          update((s) => {
+                            const races = { ...(s.races ?? {}) }
+                            if (races[key] === r.id) delete races[key]
+                            else races[key] = r.id
+                            return { ...s, races }
+                          })
+                        }
+                      >
+                        <img src={raceIcon(r.id) ?? ''} alt="" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {state.showFlags && (
+                  <label className="bk-flag-pick">
+                    {flagSrc ? <img src={flagSrc} alt="" /> : <span className="bk-flag-empty" />}
+                    <select
+                      className="input"
+                      value={flag}
+                      aria-label={`Bandeira de ${p}`}
+                      onChange={(e) =>
                         update((s) => {
-                          const races = { ...(s.races ?? {}) }
-                          if (races[key] === r.id) delete races[key]
-                          else races[key] = r.id
-                          return { ...s, races }
+                          const flags = { ...(s.flags ?? {}) }
+                          if (e.target.value) flags[key] = e.target.value
+                          else delete flags[key]
+                          return { ...s, flags }
                         })
                       }
                     >
-                      <img src={raceIcon(r.id) ?? ''} alt="" />
-                    </button>
-                  ))}
-                </div>
+                      <option value="">Sem bandeira</option>
+                      {countries().map((c, ci) => (
+                        <option key={c.code} value={c.code}>
+                          {c.name}
+                          {ci === POPULAR_COUNT - 1 ? ' ─────' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
               </div>
             )
           })}
