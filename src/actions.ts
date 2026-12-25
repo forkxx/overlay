@@ -5,6 +5,8 @@ import { timerPause, timerPlay, type TimerState } from './modules/timer'
 import { bumpCounter, type CounterItem, type CounterState } from './modules/contador'
 import { fireTransition, type TransitionState } from './modules/transicao'
 import { raffleNames, spinRaffle, type RaffleState } from './modules/sorteio'
+import { cancelRound, closeRound, openRound, setWinner, sidesOf } from './modules/bolao/ops'
+import type { BolaoState } from './modules/bolao'
 import type { RoomEngine } from './sync/engine'
 
 /**
@@ -30,6 +32,7 @@ function score(side: 'left' | 'right', d: number) {
 /** Lista de ações com os nomes atuais (times, contadores). */
 export function listActions(e: RoomEngine): Action[] {
   const sb = e.get<ScoreboardState>('placar')
+  const pool = sidesOf(e.get<BolaoState>('bolao'), sb)
   const counters = asList<CounterItem>(e.get<CounterState>('contador').items)
   const out: Action[] = [
     { id: 'placar-esq-mais', group: 'Placar', label: `+1 ${sb.left.name}`, run: score('left', 1) },
@@ -74,6 +77,11 @@ export function listActions(e: RoomEngine): Action[] {
       run: (e) =>
         e.update<RaffleState>('sorteio', (s) => (raffleNames(s).length >= 2 ? spinRaffle(s, e.now()) : s)),
     },
+    { id: 'bolao-abrir', group: 'Bolão', label: 'Abrir palpites', run: openRound },
+    { id: 'bolao-fechar', group: 'Bolão', label: 'Fechar palpites', run: closeRound },
+    { id: 'bolao-venceu-1', group: 'Bolão', label: `Venceu ${pool.a.name}`, run: (e) => setWinner(e, 'a') },
+    { id: 'bolao-venceu-2', group: 'Bolão', label: `Venceu ${pool.b.name}`, run: (e) => setWinner(e, 'b') },
+    { id: 'bolao-anular', group: 'Bolão', label: 'Anular rodada', run: cancelRound },
     {
       id: 'esconder-tudo',
       group: 'Telas',
