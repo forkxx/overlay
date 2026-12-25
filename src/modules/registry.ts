@@ -11,6 +11,7 @@ import { music } from './musica'
 import { socials } from './redes'
 import { challenges } from './desafios'
 import { bolao } from './bolao'
+import { fila } from './fila'
 import { sponsors } from './apoio'
 import { outro } from './encerramento'
 import { transition } from './transicao'
@@ -27,6 +28,7 @@ export const MODULES: ModuleDef[] = [
   counter,
   challenges,
   bolao,
+  fila,
   music,
   socials,
   sponsors,

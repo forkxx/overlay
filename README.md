@@ -20,6 +20,7 @@ Site que gera e controla overlays para a live (OBS → Browser Source), com pain
 | Tabela | Classificação de grupo/liga, ordenada pelos pontos, com classificados destacados |
 | Chave | Chave de eliminatória de 2 a 32 jogadores, com ou sem losers bracket (dupla eliminação); o vencedor avança sozinho e, se quiser, a raça do Warcraft III aparece antes do nome; 8 fundos de pontinhos para escolher no painel |
 | Bolão | O chat aposta pontos de mentira em quem vai vencer (`!palpite azul 200`), com barra ao vivo e ranking do mês |
+| Fila | Quem quer jogar com você digita `!jogar` no chat; mostra quem joga agora e os próximos, com raça e pontuação |
 | Sorteio | Roleta que gira e para num nome da lista |
 | Encerramento | Tela final com destaques da live e a data da próxima |
 | Transição | Faixa com seu nome/logo que varre a tela ao trocar de cena |
@@ -133,6 +134,18 @@ Quem lê o chat é a fonte do OBS, então ela precisa estar aberta no PC da live
   "YouTube e Kick, pelo Streamer.bot" na aba Bolão. Se abrir o overlay no Chrome em vez do OBS, aceite o pedido de acesso à rede local.
 
 As regras ficam em `src/modules/bolao/logic.ts`; `npm test` confere as contas.
+
+## Fila para jogar
+
+Quem quer jogar com você entra na fila pelo chat (Twitch, YouTube e Kick, com a mesma leitura do Bolão). Na aba **Fila**:
+**Abrir a fila → Chamar o próximo**. Se a pessoa não apareceu, **pular** manda ela para o fim e já chama a seguinte.
+
+- `!jogar` entra com o nome do chat; `!jogar nick` entra com o nick do jogo; `!sair` sai. Escrever de novo corrige os dados sem perder o lugar.
+- **Raça e pontuação** vêm dos dados públicos do [Top BR](https://forkxx.github.io/top-br/) (Warcraft III, Age of Mythology, Age of Empires II e IV, StarCraft II).
+  Se houver dois jogadores com o mesmo nick, use a BattleTag inteira (`!jogar Nome#1234`).
+- Quem não está no Top BR pode dizer: `!jogar nick orc 1500`. A pontuação aparece com `~` e a tela mostra o nome do chat,
+  para ninguém escrever qualquer coisa na sua live; o nick fica só no painel.
+- "Chamar o próximo" também está nos **Botões** e no **Stream Deck**.
 
 ## Instalar como app no celular
 

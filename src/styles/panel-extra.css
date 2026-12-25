@@ -140,3 +140,7 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 32px; }
 .bk-bg-default { position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, #7c5cff59, transparent 55%), radial-gradient(circle at 80% 80%, #7c5cff40, transparent 50%), #0b0c12; }
 /* tracinho com a cor de destaque que o fundo usa na chave */
 .bk-bg-acc { position: absolute; left: 50%; top: 50%; width: 38%; height: 16%; transform: translate(-50%, -50%); border-radius: 3px; background: #10121af2; border-left: 3px solid var(--bk-acc, #7c5cff); box-shadow: 0 0 10px #0008; }
+
+/* ===== Fila ===== */
+.fl-item { display: flex; align-items: center; gap: 10px; }
+.fl-item .grow { overflow-wrap: anywhere; }
