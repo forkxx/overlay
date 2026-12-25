@@ -18,8 +18,9 @@ export interface ReaderStatus {
 /**
  * Lê o chat e grava os palpites. Só a página líder da sala lê (normalmente o OBS),
  * para o mesmo palpite não ser gravado por vários aparelhos.
+ * `also` recebe todas as mensagens, para outros módulos usarem a mesma conexão.
  */
-export function startBolaoReader(room: string, e: RoomEngine, kind: 'obs' | 'painel', isLeader: () => boolean) {
+export function startBolaoReader(room: string, e: RoomEngine, kind: 'obs' | 'painel', isLeader: () => boolean, also?: (m: ChatMsg) => void) {
   const store = getStore()
   let data: BolaoData | null = null
   const unsub = store.subscribe<BolaoData>(bolaoPath(room), (d) => (data = d))
@@ -39,6 +40,7 @@ export function startBolaoReader(room: string, e: RoomEngine, kind: 'obs' | 'pai
   }
 
   const onMsg = (m: ChatMsg) => {
+    also?.(m)
     const r = data?.rodada
     if (!r || (r.status !== 'aberta' && r.status !== 'fechada')) return
     // vale o horário da mensagem: o chat do YouTube chega com atraso

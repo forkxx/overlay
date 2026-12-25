@@ -21,6 +21,7 @@ const GROUP_OF: Record<string, string> = {
   chave: 'Partida',
   desafios: 'Comunidade',
   bolao: 'Comunidade',
+  fila: 'Comunidade',
   sorteio: 'Comunidade',
   musica: 'Comunidade',
   redes: 'Comunidade',

@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { useRunner } from './useRunner'
 import { MODULES } from '../modules/registry'
 import { asList } from '../modules/types'
-import { useModuleState, useServerNow, type Updater } from '../sync/hooks'
+import { useModuleState, useServerNow, useSynced, type Updater } from '../sync/hooks'
 import { useRoom } from '../sync/RoomContext'
 import { Icon, type IconName } from './Icon'
 import { Num } from './Num'
@@ -11,6 +11,9 @@ import type { BrbState } from '../modules/brb'
 import { timerPause, timerPlay, type TimerState } from '../modules/timer'
 import { bumpCounter, type CounterItem, type CounterState } from '../modules/contador'
 import { fireTransition, type TransitionState } from '../modules/transicao'
+import { queueOf, type FilaData } from '../modules/fila/logic'
+import { filaPath, nextPlayer } from '../modules/fila/ops'
+import { getEngine } from '../sync/engine'
 import { raffleNames, spinRaffle, type RaffleState } from '../modules/sorteio'
 
 type Any = Record<string, unknown>
@@ -87,6 +90,8 @@ export function QuickPanel() {
   const raffle = get<RaffleState>('sorteio')
   const toggles = ['placar', 'timer', 'versus', 'tabela', 'chave', 'encerramento'].map((id) => all.find((a) => a.mod.id === id)!)
 
+  const queue = queueOf(useSynced<FilaData | null>(filaPath(room), null).value)
+
   const { obs } = useRunner()
   const hideAll = () => {
     navigator.vibrate?.([20, 40, 20])
@@ -133,6 +138,9 @@ export function QuickPanel() {
         >
           Girar sorteio
         </Big>
+        {queue.length > 0 && (
+          <Big icon="queue" onClick={() => nextPlayer(getEngine(room))}>Chamar {queue[0].n}</Big>
+        )}
       </div>
 
       {asList<CounterItem>(counter.state.items).length > 0 && (

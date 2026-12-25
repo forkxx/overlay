@@ -7,6 +7,7 @@ import { fireTransition, type TransitionState } from './modules/transicao'
 import { raffleNames, spinRaffle, type RaffleState } from './modules/sorteio'
 import { cancelRound, closeRound, openRound, setWinner, sidesOf } from './modules/bolao/ops'
 import type { BolaoState } from './modules/bolao'
+import { closeQueue, nextPlayer, openQueue, skipPlayer } from './modules/fila/ops'
 import type { RoomEngine } from './sync/engine'
 
 /**
@@ -82,6 +83,10 @@ export function listActions(e: RoomEngine): Action[] {
     { id: 'bolao-venceu-1', group: 'Bolão', label: `Venceu ${pool.a.name}`, run: (e) => setWinner(e, 'a') },
     { id: 'bolao-venceu-2', group: 'Bolão', label: `Venceu ${pool.b.name}`, run: (e) => setWinner(e, 'b') },
     { id: 'bolao-anular', group: 'Bolão', label: 'Anular rodada', run: cancelRound },
+    { id: 'fila-abrir', group: 'Fila', label: 'Abrir a fila', run: openQueue },
+    { id: 'fila-fechar', group: 'Fila', label: 'Fechar a fila', run: closeQueue },
+    { id: 'fila-proximo', group: 'Fila', label: 'Chamar o próximo', run: nextPlayer },
+    { id: 'fila-pular', group: 'Fila', label: 'Pular quem está na vez', run: skipPlayer },
     {
       id: 'esconder-tudo',
       group: 'Telas',

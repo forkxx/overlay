@@ -1,9 +1,7 @@
 import type { ControlProps } from '../types'
 import { formatDuration } from '../types'
 import type { BolaoState } from './index'
-import type { ReaderStatus } from './reader'
-import type { ConnState } from './chat'
-import { twitchChannel } from './chat'
+import { ChatSource } from './ChatSource'
 import { betsOf, closeTime, fmt, monthKey, phaseOf, ranking, totals, wordsFor, SIDES, type BolaoData, type Side, type SideId } from './logic'
 import { addTestBets, bolaoPath, cancelRound, closeRound, openRound, resetMonth, setWinner, sidesOf, undoWinner } from './ops'
 import { Field, Toggle } from '../../components/ui'
@@ -13,16 +11,12 @@ import { Icon } from '../../components/Icon'
 import { useSynced, useTick } from '../../sync/hooks'
 import { useOtherModule, useRoom } from '../../sync/RoomContext'
 import { getEngine, type RoomEngine } from '../../sync/engine'
-import { roomData } from '../../sync/room'
 import { scoreboard } from '../scoreboard'
-
-const CONN: Record<ConnState, string> = { off: 'desligado', conectando: 'conectando…', ok: 'lendo o chat', erro: 'sem conexão' }
 
 export function BolaoControl({ state, update, now }: ControlProps<BolaoState>) {
   const { room } = useRoom()
   const sb = useOtherModule(scoreboard).state
   const { value: data } = useSynced<BolaoData | null>(bolaoPath(room), null)
-  const { value: reader } = useSynced<ReaderStatus | null>(roomData(room, 'bolaoLeitor'), null)
   useTick(1000)
 
   const r = data?.rodada
@@ -42,10 +36,6 @@ export function BolaoControl({ state, update, now }: ControlProps<BolaoState>) {
     await e.ready()
     await fn(e).catch((err) => console.error('[overlay] bolão', err))
   }
-
-  const fresh = !!reader && now() - reader.t < 60_000
-  const conn = (id: 'tw' | 'sb'): { s: ConnState; info?: string } =>
-    fresh ? { s: reader[id] ?? 'off', info: reader[`${id}Info`] } : { s: 'off' }
 
   return (
     <div className="stack">
@@ -133,29 +123,7 @@ export function BolaoControl({ state, update, now }: ControlProps<BolaoState>) {
         </Field>
       </div>
 
-      <div className="sub-card stack-sm">
-        <b>De onde ler o chat</b>
-        <Field label="Canal da Twitch">
-          <input className="input" placeholder="ex.: seucanal" value={state.twitch} onChange={(e) => update({ twitch: e.target.value })} />
-        </Field>
-        {state.twitch && <Conn {...(twitchChannel(state.twitch) ? conn('tw') : { s: 'erro' as const, info: 'nome de canal inválido' })} />}
-        <Toggle label="YouTube e Kick, pelo Streamer.bot" checked={state.streamerbot} onChange={(streamerbot) => update({ streamerbot })} />
-        {state.streamerbot && (
-          <>
-            <Conn {...conn('sb')} />
-            <p className="muted small">
-              O Streamer.bot é um programa grátis que fica aberto no PC da live. Entre nele com suas contas do YouTube e do
-              Kick e confira se o WebSocket Server está ligado, sem senha (em Servers/Clients).
-            </p>
-            <Field label="Endereço do Streamer.bot">
-              <input className="input" value={state.sbAddress} onChange={(e) => update({ sbAddress: e.target.value })} />
-            </Field>
-          </>
-        )}
-        <p className="muted small">
-          Quem lê é a fonte do OBS{fresh && reader.kind === 'painel' ? '. Agora, sem OBS, quem está lendo é um painel aberto' : ', então deixe o OBS aberto no PC da live'}.
-        </p>
-      </div>
+      <ChatSource state={state} update={update} now={now} />
 
       <div className="sub-card stack-sm">
         <b>Ranking do mês ({top.length})</b>
@@ -170,8 +138,4 @@ export function BolaoControl({ state, update, now }: ControlProps<BolaoState>) {
       <PositionPicker moduleId="bolao" value={state.pos} onChange={(pos) => update({ pos })} />
     </div>
   )
-}
-
-function Conn({ s, info }: { s: ConnState; info?: string }) {
-  return <p className={`runner ${s === 'ok' ? 'ok' : 'off'}`}><i /> {info ?? CONN[s]}</p>
 }
