@@ -20,6 +20,7 @@ const GROUP_OF: Record<string, string> = {
   tabela: 'Partida',
   chave: 'Partida',
   desafios: 'Comunidade',
+  bolao: 'Comunidade',
   sorteio: 'Comunidade',
   musica: 'Comunidade',
   redes: 'Comunidade',

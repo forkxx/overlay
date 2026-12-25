@@ -19,6 +19,7 @@ Site que gera e controla overlays para a live (OBS → Browser Source), com pain
 | Apoio | Patrocinadores ou parceiros trocando sozinhos, com frase ou cupom |
 | Tabela | Classificação de grupo/liga, ordenada pelos pontos, com classificados destacados |
 | Chave | Chave de eliminatória de 2 a 32 jogadores, com ou sem losers bracket (dupla eliminação); o vencedor avança sozinho e, se quiser, a raça do Warcraft III aparece antes do nome; 8 fundos de pontinhos para escolher no painel |
+| Bolão | O chat aposta pontos de mentira em quem vai vencer (`!palpite azul 200`), com barra ao vivo e ranking do mês |
 | Sorteio | Roleta que gira e para num nome da lista |
 | Encerramento | Tela final com destaques da live e a data da próxima |
 | Transição | Faixa com seu nome/logo que varre a tela ao trocar de cena |
@@ -111,6 +112,27 @@ Cada botão do Stream Deck manda um comando para a sala pelo Firebase, e o overl
 
 Precisa do Firebase configurado e do OBS aberto com um overlay da sala. Comandos com mais de 30 s de atraso são ignorados.
 Também há um **link de ação** por botão (`#/acao/<id>?sala=...`) para atalhos do celular, Touch Portal ou Companion.
+
+## Bolão do chat
+
+Os espectadores apostam pontos de mentira pelo chat e você controla tudo pela aba **Bolão** do painel, no celular ou no PC:
+**Abrir palpites → Fechar palpites → tocar em quem venceu**. Cada um começa o mês com 1.000 pontos.
+
+- Quem acerta recebe de volta o que apostou e divide os pontos do outro lado, na proporção do que arriscou (a zebra paga mais).
+- Quem erra perde o que apostou, mas nunca fica com menos de 10% do saldo inicial. Se só um lado recebeu palpites, ninguém ganha nem perde.
+- O ranking recomeça sozinho a cada mês. Errou o vencedor? **Desfazer** devolve os pontos.
+- A mesma pessoa na Twitch, no YouTube e no Kick conta como três, uma por plataforma.
+- **Pôr palpites de teste** mostra o overlay funcionando sem live (não entra no ranking).
+
+Quem lê o chat é a fonte do OBS, então ela precisa estar aberta no PC da live:
+
+- **Twitch**: digite o nome do canal na aba Bolão. Não precisa de senha nem de programa.
+- **YouTube e Kick**: instale o [Streamer.bot](https://streamer.bot) (grátis, Windows) no mesmo PC e entre com as duas contas em **Platforms**.
+  No Kick, ligue também a conta no site do Streamer.bot ([passo a passo](https://docs.streamer.bot/guide/platforms/kick)).
+  Em **Servers/Clients → WebSocket Server**, confira se está ligado em `127.0.0.1:8080`, sem senha. Depois ligue
+  "YouTube e Kick, pelo Streamer.bot" na aba Bolão. Se abrir o overlay no Chrome em vez do OBS, aceite o pedido de acesso à rede local.
+
+As regras ficam em `src/modules/bolao/logic.ts`; `npm test` confere as contas.
 
 ## Instalar como app no celular
 

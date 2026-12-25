@@ -10,6 +10,7 @@ import { raffle } from './sorteio'
 import { music } from './musica'
 import { socials } from './redes'
 import { challenges } from './desafios'
+import { bolao } from './bolao'
 import { sponsors } from './apoio'
 import { outro } from './encerramento'
 import { transition } from './transicao'
@@ -25,6 +26,7 @@ export const MODULES: ModuleDef[] = [
   versus,
   counter,
   challenges,
+  bolao,
   music,
   socials,
   sponsors,

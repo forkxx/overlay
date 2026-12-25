@@ -3,6 +3,7 @@ import type { BrbState } from '../modules/brb'
 import type { ScoreboardState } from '../modules/scoreboard'
 import { timerDisplayMs, type TimerState } from '../modules/timer'
 import { asList } from '../modules/types'
+import { startBolaoReader } from '../modules/bolao/reader'
 import { getEngine, type RoomEngine } from './engine'
 import { roomData } from './room'
 import { getStore } from './store'
@@ -117,6 +118,9 @@ export function startExecutor(room: string, kind: 'obs' | 'painel') {
   unsubs.push(store.subscribe<Rule[]>(roomData(room, 'automacoes'), (v) => (rules = asList<Rule>(v))))
   const auto = new Automations(engine)
   timers.push(setInterval(() => leader && engine.loaded && auto.tick(rules), 500))
+
+  // --- bolão: lê o chat e anota os palpites
+  unsubs.push(startBolaoReader(room, engine, kind, () => leader && !stopped))
 
   return () => {
     stopped = true
